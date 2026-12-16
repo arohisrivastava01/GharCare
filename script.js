@@ -324,6 +324,32 @@ function setServiceQuantity(serviceId, delta = 1) {
 document.addEventListener("click", (event) => {
   const select = event.target.closest("[data-select]");
   const change = event.target.closest("[data-quantity]");
+  const details = event.target.closest("[data-details]");
   if (select) setServiceQuantity(select.dataset.select, 1);
   if (change) setServiceQuantity(change.dataset.quantity, Number(change.dataset.delta));
+  if (details) showServiceDetails(details.dataset.details);
+});
+let activeDetailService = null;
+function showServiceDetails(serviceId) {
+  const service = services.find((item) => item.id === serviceId);
+  if (!service) return;
+  activeDetailService = service;
+  document.querySelector("#detail-category").textContent = categoryNames[service.category];
+  document.querySelector("#detail-title").textContent = service.title;
+  document.querySelector("#detail-rating").textContent = `★ ${service.rating} · ${service.reviews.toLocaleString("en-IN")} ratings · ${service.duration} minutes`;
+  document.querySelector("#detail-intro").textContent = `A thoughtful, professional ${categoryNames[service.category].toLowerCase()} service, tailored to your home. Here's what to expect from your ${service.duration}-minute visit.`;
+  document.querySelector("#detail-process").innerHTML = ["Your specialist arrives and confirms your service needs.", ...service.included, "A final quality check and care tips before they leave."].map((step) => `<li>${step}</li>`).join("");
+  const equipment = service.category === "appliance" ? ["Electrical safety tester", "Manufacturer-grade tools", "Protective floor cover"]
+    : service.category === "cleaning" ? ["HEPA-filter vacuum", "Plant-based cleaners", "Color-coded cloths"]
+      : service.category.includes("salon") || service.category === "mens-grooming" ? ["Sanitized professional kit", "Fresh disposable linens", "Skin-safe products"]
+        : ["Professional-grade toolkit", "Protective shoe covers", "Safety & hygiene kit"];
+  document.querySelector("#detail-equipment").innerHTML = equipment.map((item) => `<span>${item}</span>`).join("");
+  document.querySelector("#detail-review").textContent = `“The professional was on time, explained each step, and left everything feeling fresh. Would book again.”`;
+  document.querySelector("#detail-price").textContent = rupees(service.price);
+  openDialog(document.querySelector("#detail-dialog"));
+}
+document.querySelector("#detail-add").addEventListener("click", () => {
+  if (!activeDetailService) return;
+  setServiceQuantity(activeDetailService.id, 1);
+  closeDialog(document.querySelector("#detail-dialog"));
 });
