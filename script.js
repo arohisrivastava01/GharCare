@@ -182,3 +182,22 @@ document.querySelectorAll("[data-speed]").forEach((option) => {
     document.dispatchEvent(new CustomEvent("gharcare:speed", { detail: option.dataset.speed }));
   });
 });
+
+const categoryButtons = [...document.querySelectorAll(".category-link")];
+const mobileCategoryScroller = document.querySelector("#mobile-category-scroller");
+categoryButtons.forEach((button) => {
+  const pill = document.createElement("button");
+  pill.type = "button";
+  pill.className = "category-pill" + (button.classList.contains("is-active") ? " is-active" : "");
+  pill.dataset.category = button.dataset.category;
+  pill.textContent = button.textContent.trim().replace(/^[^\w]+/, "");
+  mobileCategoryScroller.append(pill);
+});
+document.querySelectorAll(".category-link, .category-pill").forEach((button) => {
+  button.addEventListener("click", () => {
+    document.querySelectorAll(".category-link, .category-pill").forEach((item) => {
+      item.classList.toggle("is-active", item.dataset.category === button.dataset.category);
+    });
+    document.dispatchEvent(new CustomEvent("gharcare:category", { detail: button.dataset.category }));
+  });
+});
