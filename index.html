@@ -144,6 +144,31 @@
   </main>
   <footer id="site-footer"></footer>
   <div id="overlay-root">
+    <div class="drawer-backdrop" id="bag-drawer" hidden>
+      <aside class="bag-drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
+        <div class="drawer-heading"><div><p class="eyebrow">YOUR HOME CARE PLAN</p><h2 id="drawer-title">Booking bag <span id="drawer-count">0</span></h2></div><button class="dialog-close drawer-close" type="button" aria-label="Close booking bag">×</button></div>
+        <div class="drawer-content">
+          <div class="drawer-items" id="drawer-items"></div>
+          <div class="drawer-empty" id="drawer-empty"><span>⌂</span><strong>Your bag is taking a breather.</strong><p>Pick a service that makes home feel better.</p><button class="button button-outline" id="browse-services" type="button">Browse services</button></div>
+          <div class="visitation-progress" id="visitation-progress">
+            <div class="progress-label"><span id="visitation-message">Add services worth ₹699 for free visitation</span><strong id="visitation-amount">₹0 / ₹699</strong></div>
+            <div class="progress-track"><span id="visitation-fill"></span></div>
+          </div>
+          <div class="coupon-entry">
+            <label class="field-label" for="coupon-input">Have a little treat for your booking?</label>
+            <div class="coupon-row"><input id="coupon-input" class="form-control" type="text" placeholder="Enter promo code"><button class="button button-outline" id="apply-coupon" type="button">Apply</button></div>
+            <p class="inline-error" id="coupon-message" aria-live="polite"></p>
+          </div>
+          <div class="drawer-bill">
+            <h3>Bill summary</h3>
+            <div id="drawer-bill-rows"></div>
+            <div class="bill-total"><span>Grand total</span><strong id="drawer-total">₹0</strong></div>
+            <button class="button button-primary full-button" id="checkout-button" type="button" disabled>Choose date & time <span>→</span></button>
+            <p class="drawer-disclaimer">No payment is collected in this demo.</p>
+          </div>
+        </div>
+      </aside>
+    </div>
     <div class="modal-backdrop" id="location-dialog" hidden>
       <section class="dialog location-dialog" role="dialog" aria-modal="true" aria-labelledby="location-title">
         <button class="dialog-close" type="button" data-close-dialog aria-label="Close location picker">×</button>
