@@ -247,6 +247,7 @@ const trendingTrack = document.querySelector("#trending-track");
 let activeCategory = "all";
 let activeSearch = "";
 let selectedHomeSize = "1 BHK";
+const cart = new Map();
 
 function renderServiceCard(service, compact = false) {
   return `<article class="service-card${compact ? " trending-card" : ""}" data-service-id="${service.id}">
@@ -257,9 +258,16 @@ function renderServiceCard(service, compact = false) {
       <p class="service-meta">${service.duration} min <span>·</span> At your home</p>
       <div class="price-row"><strong>${rupees(service.price)}</strong><del>${rupees(service.mrp)}</del><span class="save-badge">Save ${Math.round((1 - service.price / service.mrp) * 100)}%</span></div>
       <ul class="inclusions">${service.included.slice(0, 3).map((item) => `<li>${item}</li>`).join("")}</ul>
-      <div class="card-actions"><button type="button" class="details-button" data-details="${service.id}">View Process & Details</button><button type="button" class="select-button" data-select="${service.id}">+ Select</button></div>
+      <div class="card-actions"><button type="button" class="details-button" data-details="${service.id}">View Process & Details</button>${renderSelectControl(service.id)}</div>
     </div>
   </article>`;
+}
+
+function renderSelectControl(serviceId) {
+  const quantity = cart.get(serviceId)?.quantity || 0;
+  return quantity
+    ? `<div class="quantity-control"><button type="button" aria-label="Remove one" data-quantity="${serviceId}" data-delta="-1">−</button><span>${quantity}</span><button type="button" aria-label="Add one" data-quantity="${serviceId}" data-delta="1">+</button></div>`
+    : `<button type="button" class="select-button" data-select="${serviceId}">+ Select</button>`;
 }
 
 function renderInitialCatalog() {
@@ -290,4 +298,32 @@ document.addEventListener("gharcare:search", ({ detail }) => {
 document.addEventListener("gharcare:home-size", ({ detail }) => {
   selectedHomeSize = detail;
   renderFilteredServices();
+});
+function updateBookingSummary() {
+  const entries = [...cart.entries()];
+  const count = entries.reduce((sum, [, line]) => sum + line.quantity, 0);
+  const subtotal = entries.reduce((sum, [id, line]) => sum + services.find((service) => service.id === id).price * line.quantity, 0);
+  document.querySelector("#bag-count").textContent = count;
+  document.querySelector("#summary-item-count").textContent = count ? `${count} service${count === 1 ? "" : "s"} selected` : "Nothing selected yet";
+  document.querySelector("#summary-empty").hidden = count > 0;
+  document.querySelector("#summary-items").innerHTML = entries.map(([id, line]) => {
+    const service = services.find((item) => item.id === id);
+    return `<div class="mini-line"><span>${service.title} <b>× ${line.quantity}</b></span><strong>${rupees(service.price * line.quantity)}</strong></div>`;
+  }).join("");
+  document.querySelector("#mini-total").textContent = rupees(subtotal);
+  document.querySelector("#summary-continue").disabled = count === 0;
+}
+function setServiceQuantity(serviceId, delta = 1) {
+  const quantity = (cart.get(serviceId)?.quantity || 0) + delta;
+  if (quantity <= 0) cart.delete(serviceId);
+  else cart.set(serviceId, { quantity, addons: {} });
+  renderFilteredServices();
+  trendingTrack.innerHTML = services.slice(0, 6).map((service) => renderServiceCard(service, true)).join("");
+  updateBookingSummary();
+}
+document.addEventListener("click", (event) => {
+  const select = event.target.closest("[data-select]");
+  const change = event.target.closest("[data-quantity]");
+  if (select) setServiceQuantity(select.dataset.select, 1);
+  if (change) setServiceQuantity(change.dataset.quantity, Number(change.dataset.delta));
 });
