@@ -218,6 +218,21 @@ const services = [
   { id: "plumber", title: "Plumbing check & quick fixes", category: "repairs", rating: 4.80, reviews: 1420, duration: 50, price: 199, mrp: 299, icon: "⌁", tint: "amber", express: true, homeSizes: ["1 BHK", "2 BHK", "3 BHK", "Villa"], included: ["Leak and pressure diagnosis", "Minor plumbing fixes", "Clear quote for extra parts"] },
   { id: "sofa-clean", title: "Sofa shampoo & refresh", category: "cleaning", rating: 4.84, reviews: 860, duration: 100, price: 899, mrp: 1199, icon: "▰", tint: "green", express: false, homeSizes: ["1 BHK", "2 BHK", "3 BHK", "Villa"], included: ["Vacuum and fabric assessment", "Low-moisture shampoo treatment", "Deodorize and quick-dry finish"] },
   { id: "carpentry", title: "Carpenter visit & small repairs", category: "repairs", rating: 4.76, reviews: 790, duration: 45, price: 199, mrp: 299, icon: "⌑", tint: "amber", express: false, homeSizes: ["1 BHK", "2 BHK", "3 BHK", "Villa"], included: ["Door and cabinet inspection", "Minor alignment adjustments", "Hardware quoted separately"] }
+  ,{ id: "wall-paint", title: "Accent wall painting", category: "painting", rating: 4.82, reviews: 410, duration: 180, price: 1499, mrp: 1999, icon: "▤", tint: "amber", express: false, homeSizes: ["1 BHK", "2 BHK", "3 BHK", "Villa"], included: ["Color consultation", "Surface prep and masking", "Low-VOC paint application"] }
+  ,{ id: "wall-drill", title: "Wall drilling & picture hanging", category: "painting", rating: 4.79, reviews: 335, duration: 40, price: 249, mrp: 349, icon: "⊙", tint: "amber", express: true, homeSizes: ["1 BHK", "2 BHK", "3 BHK", "Villa"], included: ["Wall-type assessment", "Up to 3 standard drill points", "Dust-minimizing setup"] }
+  ,{ id: "ro-service", title: "RO water purifier service", category: "water", rating: 4.83, reviews: 970, duration: 60, price: 299, mrp: 449, icon: "◉", tint: "blue", express: true, homeSizes: ["1 BHK", "2 BHK", "3 BHK", "Villa"], included: ["Filter health check", "TDS and flow test", "Service report and quote"] }
+  ,{ id: "ro-install", title: "Water purifier installation", category: "water", rating: 4.80, reviews: 284, duration: 75, price: 499, mrp: 699, icon: "♒", tint: "blue", express: false, homeSizes: ["1 BHK", "2 BHK", "3 BHK", "Villa"], included: ["Mounting and plumbing setup", "Leak and TDS test", "Customer handover"] }
+  ,{ id: "smart-lock", title: "Smart door lock installation", category: "smart-home", rating: 4.88, reviews: 193, duration: 90, price: 999, mrp: 1399, icon: "⌂", tint: "green", express: false, homeSizes: ["1 BHK", "2 BHK", "3 BHK", "Villa"], included: ["Door compatibility check", "Lock fitting and setup", "PIN and app walkthrough"] }
+  ,{ id: "cctv-install", title: "Wi-Fi camera setup", category: "smart-home", rating: 4.77, reviews: 162, duration: 75, price: 699, mrp: 999, icon: "◉", tint: "green", express: true, homeSizes: ["1 BHK", "2 BHK", "3 BHK", "Villa"], included: ["Camera positioning consult", "Network and app pairing", "Privacy settings walkthrough"] }
+  ,{ id: "pest-general", title: "General pest control · 2 BHK", category: "pest", rating: 4.81, reviews: 1040, duration: 90, price: 899, mrp: 1199, icon: "✳", tint: "green", express: true, homeSizes: ["2 BHK", "3 BHK", "Villa"], included: ["Targeted gel treatment", "Kitchen and bathroom focus", "Low-odor products"] }
+  ,{ id: "pest-termite", title: "Termite inspection & treatment", category: "pest", rating: 4.78, reviews: 276, duration: 120, price: 1799, mrp: 2299, icon: "✳", tint: "amber", express: false, homeSizes: ["1 BHK", "2 BHK", "3 BHK", "Villa"], included: ["Moisture and activity check", "Targeted treatment plan", "Follow-up guidance"] }
+  ,{ id: "salon-hair", title: "Nourishing hair spa", category: "salon-women", rating: 4.87, reviews: 612, duration: 65, price: 699, mrp: 949, icon: "❋", tint: "rose", express: true, homeSizes: ["1 BHK", "2 BHK", "3 BHK", "Villa"], included: ["Scalp and hair consultation", "Nourishing mask and massage", "Warm towel finish"] }
+  ,{ id: "mens-facial", title: "Men's clean-up & face care", category: "mens-grooming", rating: 4.83, reviews: 483, duration: 50, price: 599, mrp: 799, icon: "◌", tint: "sand", express: true, homeSizes: ["1 BHK", "2 BHK", "3 BHK", "Villa"], included: ["Cleanse and exfoliation", "Steam and blackhead care", "Soothing face mask"] }
+  ,{ id: "washer-service", title: "Washing machine check-up", category: "appliance", rating: 4.80, reviews: 421, duration: 60, price: 249, mrp: 399, icon: "◉", tint: "blue", express: false, homeSizes: ["1 BHK", "2 BHK", "3 BHK", "Villa"], included: ["Cycle and drainage check", "Hose and filter inspection", "Repair estimate if needed"] }
+  ,{ id: "home-clean-1", title: "Full home deep clean · 1 BHK", category: "cleaning", rating: 4.89, reviews: 2860, duration: 180, price: 1999, mrp: 2699, icon: "✧", tint: "green", express: false, homeSizes: ["1 BHK"], included: ["Kitchen, bathrooms & bedroom", "Doors, fans and reachable fixtures", "Plant-based cleaning supplies"] }
+  ,{ id: "home-clean-3", title: "Full home deep clean · 3 BHK", category: "cleaning", rating: 4.89, reviews: 2860, duration: 300, price: 3699, mrp: 4699, icon: "✧", tint: "green", express: false, homeSizes: ["3 BHK", "Villa"], included: ["Kitchen, bathrooms & bedrooms", "Doors, fans and reachable fixtures", "Plant-based cleaning supplies"] }
+  ,{ id: "sofa-clean-5", title: "Sofa shampoo · 5-seater", category: "cleaning", rating: 4.84, reviews: 860, duration: 120, price: 1199, mrp: 1599, icon: "▰", tint: "green", express: false, homeSizes: ["1 BHK", "2 BHK", "3 BHK", "Villa"], included: ["Vacuum and fabric assessment", "Low-moisture shampoo treatment", "Deodorize and quick-dry finish"] }
+  ,{ id: "plumbing-drain", title: "Drain unclogging visit", category: "repairs", rating: 4.77, reviews: 609, duration: 40, price: 249, mrp: 349, icon: "⌁", tint: "blue", express: true, homeSizes: ["1 BHK", "2 BHK", "3 BHK", "Villa"], included: ["Blockage diagnosis", "Standard drain clearing", "Flow check and care tips"] }
 ];
 
 const categoryNames = {
@@ -229,6 +244,9 @@ const categoryNames = {
 const rupees = (amount) => `₹${amount.toLocaleString("en-IN")}`;
 const serviceGrid = document.querySelector("#service-grid");
 const trendingTrack = document.querySelector("#trending-track");
+let activeCategory = "all";
+let activeSearch = "";
+let selectedHomeSize = "1 BHK";
 
 function renderServiceCard(service, compact = false) {
   return `<article class="service-card${compact ? " trending-card" : ""}" data-service-id="${service.id}">
@@ -245,9 +263,31 @@ function renderServiceCard(service, compact = false) {
 }
 
 function renderInitialCatalog() {
-  serviceGrid.innerHTML = services.map((service) => renderServiceCard(service)).join("");
+  renderFilteredServices();
   trendingTrack.innerHTML = services.slice(0, 6).map((service) => renderServiceCard(service, true)).join("");
+}
+function renderFilteredServices() {
+  const matching = services.filter((service) => {
+    const categoryMatch = activeCategory === "all" || service.category === activeCategory;
+    const searchText = `${service.title} ${categoryNames[service.category]} ${service.included.join(" ")}`.toLowerCase();
+    return categoryMatch && searchText.includes(activeSearch.toLowerCase()) && service.homeSizes.includes(selectedHomeSize);
+  });
+  serviceGrid.innerHTML = matching.map((service) => renderServiceCard(service)).join("");
+  document.querySelector("#empty-state").hidden = matching.length > 0;
+  serviceGrid.hidden = matching.length === 0;
 }
 renderInitialCatalog();
 document.querySelector("#trend-prev").addEventListener("click", () => trendingTrack.scrollBy({ left: -250, behavior: "smooth" }));
 document.querySelector("#trend-next").addEventListener("click", () => trendingTrack.scrollBy({ left: 250, behavior: "smooth" }));
+document.addEventListener("gharcare:category", ({ detail }) => {
+  activeCategory = detail;
+  renderFilteredServices();
+});
+document.addEventListener("gharcare:search", ({ detail }) => {
+  activeSearch = detail;
+  renderFilteredServices();
+});
+document.addEventListener("gharcare:home-size", ({ detail }) => {
+  selectedHomeSize = detail;
+  renderFilteredServices();
+});
