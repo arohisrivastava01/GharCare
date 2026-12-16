@@ -160,3 +160,25 @@ searchForm.addEventListener("submit", (event) => {
   event.preventDefault();
   document.querySelector("#services")?.scrollIntoView({ behavior: "smooth" });
 });
+
+document.querySelectorAll("[data-search-tag]").forEach((tag) => {
+  tag.addEventListener("click", () => {
+    searchInput.value = tag.dataset.searchTag;
+    searchInput.dispatchEvent(new Event("input", { bubbles: true }));
+    document.querySelector("#services").scrollIntoView({ behavior: "smooth" });
+  });
+});
+document.querySelectorAll("[data-home-size]").forEach((option) => {
+  option.addEventListener("click", () => {
+    document.querySelectorAll("[data-home-size]").forEach((item) => item.classList.remove("is-selected"));
+    option.classList.add("is-selected");
+    document.dispatchEvent(new CustomEvent("gharcare:home-size", { detail: option.dataset.homeSize }));
+  });
+});
+document.querySelectorAll("[data-speed]").forEach((option) => {
+  option.addEventListener("click", () => {
+    document.querySelectorAll("[data-speed]").forEach((item) => item.classList.remove("is-selected"));
+    option.classList.add("is-selected");
+    document.dispatchEvent(new CustomEvent("gharcare:speed", { detail: option.dataset.speed }));
+  });
+});

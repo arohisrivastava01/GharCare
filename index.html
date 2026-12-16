@@ -49,7 +49,43 @@
     </div>
   </header>
   <main id="main-content">
-    <section id="hero"></section>
+    <section class="hero-shell" id="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow">A LITTLE MORE CARE, RIGHT AT HOME</p>
+        <h1 id="hero-title">Expert home care,<br><em>booked in 60 seconds.</em></h1>
+        <p class="hero-description">Thoughtful, vetted professionals for all the little things that make a house feel like home.</p>
+        <div class="hero-tags" aria-label="Popular searches">
+          <button type="button" class="quick-tag" data-search-tag="AC service">AC service <span>↗</span></button>
+          <button type="button" class="quick-tag" data-search-tag="Deep cleaning">Deep cleaning <span>↗</span></button>
+          <button type="button" class="quick-tag" data-search-tag="Salon at home">Salon at home <span>↗</span></button>
+        </div>
+        <div class="trust-row">
+          <span><b>4.85★</b> Rated Pros</span><span>30-Day Warranty</span><span>Eco-Safe Supplies</span>
+        </div>
+      </div>
+      <div class="hero-aside">
+        <div class="hero-art" aria-label="A home ready for a little care">
+          <div class="art-sun"></div><div class="art-window"><i></i><i></i><i></i><i></i></div>
+          <div class="art-plant"><span></span><span></span><span></span><b></b></div>
+          <div class="art-sofa"><span></span><i></i></div>
+          <div class="art-caption"><span>THE GHARCARE PROMISE</span><strong>Good care changes<br>how home feels.</strong></div>
+        </div>
+        <div class="estimator-card">
+          <div class="estimator-heading"><span class="estimator-icon">⌂</span><div><strong>Quick home estimate</strong><small>Get recommendations for your space</small></div></div>
+          <div class="estimator-options" id="home-size-options" role="group" aria-label="Choose home size">
+            <button type="button" class="size-option is-selected" data-home-size="1 BHK">1 BHK</button>
+            <button type="button" class="size-option" data-home-size="2 BHK">2 BHK</button>
+            <button type="button" class="size-option" data-home-size="3 BHK">3 BHK</button>
+            <button type="button" class="size-option" data-home-size="Villa">Villa</button>
+          </div>
+          <div class="schedule-switch" id="schedule-options" role="group" aria-label="Choose service speed">
+            <button type="button" class="schedule-option is-selected" data-speed="express"><b>⚡</b> Express 90-min</button>
+            <button type="button" class="schedule-option" data-speed="scheduled">Schedule later</button>
+          </div>
+        </div>
+      </div>
+      <div class="hero-stamp"><span>✦</span> MADE FOR<br>REAL LIFE</div>
+    </section>
     <section id="services"></section>
   </main>
   <footer id="site-footer"></footer>
