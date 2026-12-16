@@ -14,7 +14,26 @@
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to content</a>
-  <header id="site-header"></header>
+  <header class="topbar" id="site-header">
+    <div class="topbar-inner">
+      <a class="brand" href="#" aria-label="GharCare home">
+        <svg class="brand-mark" viewBox="0 0 42 42" role="img" aria-label="GharCare">
+          <path d="M5 19.2 21 6l16 13.2v16.1a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V19.2Z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/>
+          <path d="M21 25.8c-5.8-1-8-4.1-7.9-8.1 4.7.1 7.3 2.4 7.9 6.1 1-4.6 4.1-7.1 9-7.1-.2 5.2-3.1 8.5-9 9.1Zm0 0v7" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span>ghar<span class="brand-light">care</span></span>
+      </a>
+      <button class="location-trigger" id="location-trigger" type="button" aria-haspopup="dialog">
+        <span class="location-pin" aria-hidden="true">⌖</span>
+        <span class="location-copy"><small>YOUR LOCATION</small><strong id="header-location">Manipal, Karnataka</strong></span>
+        <span class="chevron" aria-hidden="true">⌄</span>
+      </button>
+      <div class="header-actions">
+        <button class="header-action" id="account-trigger" type="button"><span aria-hidden="true">♙</span><span>Account</span></button>
+        <button class="bag-pill" id="bag-trigger" type="button"><span aria-hidden="true">▱</span><span>Bag</span><b id="bag-count">0</b></button>
+      </div>
+    </div>
+  </header>
   <main id="main-content">
     <section id="hero"></section>
     <section id="services"></section>

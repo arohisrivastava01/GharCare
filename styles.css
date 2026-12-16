@@ -1,1 +1,64 @@
-/* GharCare styles are organized by design tokens, shared components, and responsive layouts. */
+:root {
+  color-scheme: light;
+  --ivory: #FAF9F6;
+  --white: #FFFFFF;
+  --line: #E5E7EB;
+  --ink: #1E293B;
+  --muted: #64748B;
+  --teal: #0F766E;
+  --teal-dark: #115E59;
+  --teal-pale: #E7F3F0;
+  --amber: #D97706;
+  --amber-pale: #FFF4E5;
+  --danger: #B91C1C;
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --shadow-card: 0 10px 32px rgb(30 41 59 / 5%);
+  --font-body: "DM Sans", "Segoe UI", sans-serif;
+  --font-display: "Manrope", "Segoe UI", sans-serif;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 92px; }
+body { margin: 0; background: var(--ivory); color: var(--ink); font-family: var(--font-body); font-size: 15px; line-height: 1.5; }
+button, input, select, textarea { font: inherit; }
+button { color: inherit; }
+a { color: inherit; }
+button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px solid rgb(15 118 110 / 35%); outline-offset: 3px; }
+.skip-link { position: fixed; z-index: 50; top: 8px; left: 8px; padding: 10px 14px; transform: translateY(-150%); border-radius: 8px; background: var(--ink); color: white; }
+.skip-link:focus { transform: translateY(0); }
+.topbar { position: sticky; z-index: 20; top: 0; border-bottom: 1px solid var(--line); background: rgb(255 255 255 / 94%); backdrop-filter: blur(16px); }
+.topbar-inner { width: min(1240px, calc(100% - 48px)); min-height: 76px; margin: auto; display: flex; align-items: center; gap: 34px; }
+.brand { display: inline-flex; align-items: center; gap: 9px; color: var(--teal); font: 800 24px/1 var(--font-display); letter-spacing: -1.3px; text-decoration: none; }
+.brand-mark { width: 39px; height: 39px; }
+.brand-light { color: var(--ink); font-weight: 500; }
+.location-trigger { min-width: 220px; display: flex; align-items: center; gap: 10px; padding: 9px 13px; border: 0; border-radius: 12px; background: transparent; text-align: left; cursor: pointer; }
+.location-trigger:hover, .header-action:hover { background: var(--ivory); }
+.location-pin { color: var(--teal); font-size: 25px; line-height: 1; }
+.location-copy { display: grid; line-height: 1.35; }
+.location-copy small { color: var(--muted); font-size: 9px; font-weight: 700; letter-spacing: 1px; }
+.location-copy strong { font-size: 13px; font-weight: 600; }
+.chevron { margin-left: auto; color: var(--muted); }
+.header-actions { display: flex; align-items: center; gap: 12px; margin-left: auto; }
+.header-action, .bag-pill { min-height: 42px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; border: 0; border-radius: 999px; background: transparent; font-size: 13px; font-weight: 600; cursor: pointer; }
+.header-action { padding: 0 12px; }
+.header-action > span:first-child, .bag-pill > span:first-child { color: var(--teal); font-size: 19px; }
+.bag-pill { padding: 0 8px 0 15px; border: 1px solid var(--line); background: white; }
+.bag-pill:hover { border-color: var(--teal); }
+.bag-pill b { min-width: 26px; height: 26px; display: grid; place-items: center; border-radius: 50%; background: var(--teal); color: white; font-size: 12px; }
+
+@media (max-width: 650px) {
+  .topbar-inner { width: calc(100% - 28px); min-height: 65px; gap: 10px; }
+  .brand { gap: 5px; font-size: 21px; }
+  .brand-mark { width: 33px; height: 33px; }
+  .location-trigger { min-width: 0; max-width: 170px; gap: 6px; padding: 7px; }
+  .location-pin { font-size: 20px; }
+  .location-copy small { font-size: 8px; }
+  .location-copy strong { max-width: 112px; overflow: hidden; font-size: 11px; text-overflow: ellipsis; white-space: nowrap; }
+  .header-actions { gap: 5px; }
+  .header-action { width: 38px; padding: 0; }
+  .header-action > span:last-child { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); }
+  .bag-pill { min-height: 38px; gap: 4px; padding-left: 9px; font-size: 0; }
+  .bag-pill b { min-width: 23px; height: 23px; font-size: 11px; }
+}
