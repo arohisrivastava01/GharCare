@@ -45,7 +45,6 @@ locationTrigger.addEventListener("click", () => {
   addressInput.value = "";
   openDialog(locationDialog);
 });
-document.querySelector("#membership-toggle").checked = membershipEnabled;
 document.querySelector("#account-trigger").addEventListener("click", () => {
   const user = JSON.parse(localStorage.getItem(userKey) || "null");
   if (user) {
@@ -300,6 +299,7 @@ function loadCart() {
 }
 const cart = loadCart();
 let membershipEnabled = localStorage.getItem(MEMBERSHIP_KEY) === "true";
+document.querySelector("#membership-toggle").checked = membershipEnabled;
 let couponCode = ["GHARCARE100", "WELCOME15"].includes(localStorage.getItem(COUPON_KEY)) ? localStorage.getItem(COUPON_KEY) : "";
 let serviceSort = "recommended";
 let expressOnly = false;

@@ -271,8 +271,8 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .bookings-heading h2 { margin: 0; font: 800 34px/1.2 var(--font-display); letter-spacing: -1.3px; }
 .bookings-heading p:last-child { margin: 6px 0 0; color: var(--muted); font-size: 13px; }
 .booking-count { padding: 7px 10px; border: 1px solid var(--line); border-radius: 999px; background: white; color: var(--muted); font-size: 10px; }
-.booking-list { display: grid; gap: 14px; }
-.booking-card { padding: 20px; border: 1px solid var(--line); border-radius: 17px; background: white; box-shadow: var(--shadow-card); }
+.booking-list { min-width: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
+.booking-card { min-width: 0; padding: 20px; border: 1px solid var(--line); border-radius: 17px; background: white; box-shadow: var(--shadow-card); }
 .booking-card-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; padding-bottom: 14px; border-bottom: 1px solid var(--line); }
 .booking-card-head h3 { margin: 0; font: 700 16px/1.35 var(--font-display); }
 .booking-reference { margin: 4px 0 0; color: var(--muted); font-size: 10px; }
@@ -286,7 +286,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .booking-item-list li span:last-child { color: var(--muted); white-space: nowrap; }
 .specialist-card { display: flex; align-items: center; gap: 11px; padding: 12px; border: 1px solid #DDECE7; border-radius: 12px; background: #F7FBF9; }
 .specialist-avatar { width: 43px; height: 43px; display: grid; place-items: center; flex: 0 0 43px; border-radius: 50%; background: #DCEBE2; color: var(--teal-dark); font: 800 14px var(--font-display); }
-.specialist-info { flex: 1; display: grid; gap: 3px; }
+.specialist-info { min-width: 0; flex: 1; display: grid; gap: 3px; }
 .specialist-info strong { font: 700 12px var(--font-display); }
 .verified-mark { display: inline-grid; width: 14px; height: 14px; place-items: center; border-radius: 50%; background: var(--teal); color: white; font: 700 9px var(--font-body); }
 .specialist-info small { color: var(--muted); font-size: 9px; }
@@ -295,7 +295,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .security-code small { display: block; color: #8A6A31; font-size: 8px; }
 .security-code strong { color: #7A4A0B; font: 800 18px var(--font-display); letter-spacing: 3px; }
 .security-note { margin: 7px 0 0; color: var(--muted); font-size: 9px; }
-.timeline-wrap { margin: 18px 0; overflow-x: auto; }
+.timeline-wrap { max-width: 100%; min-width: 0; margin: 18px 0; overflow-x: auto; }
 .status-timeline { min-width: 570px; display: grid; grid-template-columns: repeat(5, 1fr); margin: 0; padding: 0; list-style: none; }
 .timeline-step { position: relative; display: grid; justify-items: center; gap: 7px; color: #9AA3AD; text-align: center; }
 .timeline-step:not(:last-child)::after { position: absolute; top: 11px; left: 58%; width: 84%; height: 2px; background: #E5E7EB; content: ""; }
