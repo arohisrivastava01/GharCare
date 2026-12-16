@@ -151,6 +151,44 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .empty-state h3 { margin: 8px 0 0; font: 700 19px var(--font-display); }
 .empty-state p { margin: 6px 0 15px; color: var(--muted); font-size: 13px; }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; clip-path: inset(50%); }
+.service-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 13px; }
+.service-card { min-width: 0; overflow: hidden; border: 1px solid var(--line); border-radius: 15px; background: white; box-shadow: 0 4px 17px rgb(30 41 59 / 3%); }
+.service-visual { position: relative; height: 112px; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+.visual-rose { background: #F7E9E7; color: #A54B57; }
+.visual-sand { background: #F3E9DA; color: #A66D3F; }
+.visual-blue { background: #E1EFF1; color: #3D8391; }
+.visual-green { background: #E5EEE4; color: #548064; }
+.visual-amber { background: #F5EBDD; color: #B27635; }
+.service-illustration { width: 57px; height: 57px; display: grid; place-items: center; border: 1px solid rgb(255 255 255 / 70%); border-radius: 19px; background: rgb(255 255 255 / 55%); font-size: 30px; }
+.visual-caption { position: absolute; left: 11px; bottom: 9px; color: rgb(30 41 59 / 65%); font-size: 8px; font-weight: 700; }
+.express-badge { position: absolute; top: 9px; right: 9px; padding: 4px 7px; border-radius: 999px; background: white; color: var(--teal-dark); font-size: 8px; font-weight: 700; }
+.service-card-body { padding: 12px; }
+.rating-line { display: flex; align-items: center; gap: 5px; font-size: 10px; }
+.rating-line > span { color: #B76B09; font-weight: 700; }
+.rating-line small { color: #87919B; font-size: 9px; }
+.service-card h4 { min-height: 36px; margin: 6px 0 4px; font: 700 13px/1.35 var(--font-display); letter-spacing: -.15px; }
+.service-meta { margin: 0; color: var(--muted); font-size: 9px; }
+.service-meta span { margin: 0 3px; }
+.price-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 9px 0 8px; }
+.price-row strong { font: 800 17px var(--font-display); }
+.price-row del { color: #9AA3AD; font-size: 10px; }
+.save-badge { padding: 3px 5px; border-radius: 5px; background: var(--amber-pale); color: #A45308; font-size: 8px; font-weight: 700; }
+.inclusions { display: grid; gap: 4px; min-height: 52px; margin: 0; padding: 8px 0; border-top: 1px solid #F0F1F1; list-style: none; }
+.inclusions li { overflow: hidden; color: #64748B; font-size: 9px; text-overflow: ellipsis; white-space: nowrap; }
+.inclusions li::before { margin-right: 5px; color: var(--teal); content: "✓"; font-weight: 700; }
+.card-actions { display: flex; align-items: center; justify-content: space-between; gap: 6px; padding-top: 9px; border-top: 1px solid #F0F1F1; }
+.details-button { padding: 7px 0; border: 0; background: transparent; color: var(--teal); font-size: 9px; font-weight: 700; text-align: left; cursor: pointer; }
+.select-button { min-height: 32px; padding: 0 11px; border: 1px solid var(--teal); border-radius: 8px; background: white; color: var(--teal); font-size: 10px; font-weight: 700; cursor: pointer; }
+.select-button:hover { background: var(--teal); color: white; }
+.trending-card { flex: 0 0 206px; scroll-snap-align: start; }
+.trending-card .service-visual { height: 78px; }
+.trending-card .service-illustration { width: 43px; height: 43px; border-radius: 14px; font-size: 23px; }
+.trending-card .service-card-body { padding: 10px; }
+.trending-card .service-card h4 { min-height: 34px; font-size: 11px; }
+.trending-card .inclusions { display: none; }
+.trending-card .card-actions { padding-top: 7px; }
+.trending-card .details-button { font-size: 8px; }
+.trending-card .select-button { min-height: 28px; padding: 0 8px; }
 
 @media (max-width: 1080px) {
   .service-layout { grid-template-columns: 185px minmax(0, 1fr); gap: 18px; }
@@ -172,6 +210,18 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   .category-rail { display: none; }
   .mobile-category-scroller { position: sticky; z-index: 10; top: 65px; display: flex; gap: 7px; margin: 0 -14px 21px; padding: 9px 14px; overflow-x: auto; border-bottom: 1px solid var(--line); background: rgb(250 249 246 / 95%); scrollbar-width: none; }
   .mobile-category-scroller::-webkit-scrollbar { display: none; }
+  .service-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+  .service-card-body { padding: 10px; }
+  .service-visual { height: 96px; }
+  .service-card h4 { font-size: 11px; }
+  .price-row { gap: 4px; }
+  .price-row strong { font-size: 15px; }
+  .save-badge { font-size: 7px; }
+  .details-button { font-size: 8px; }
+}
+@media (max-width: 390px) {
+  .service-grid { grid-template-columns: 1fr; }
+  .service-visual { height: 118px; }
 }
 .service-search { flex: 1; min-width: 150px; max-width: 390px; height: 44px; display: flex; align-items: center; gap: 9px; padding: 0 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--ivory); transition: border-color .2s, box-shadow .2s, max-width .2s; }
 .service-search:focus-within { max-width: 460px; border-color: var(--teal); background: white; box-shadow: 0 0 0 3px rgb(15 118 110 / 8%); }

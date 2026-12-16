@@ -201,3 +201,53 @@ document.querySelectorAll(".category-link, .category-pill").forEach((button) => 
     document.dispatchEvent(new CustomEvent("gharcare:category", { detail: button.dataset.category }));
   });
 });
+
+const services = [
+  { id: "salon-facial", title: "Glow & Go facial ritual", category: "salon-women", rating: 4.86, reviews: 1240, duration: 75, price: 1199, mrp: 1599, icon: "✿", tint: "rose", express: false, homeSizes: ["1 BHK", "2 BHK", "3 BHK", "Villa"], included: ["Skin analysis & cleanse", "Brightening facial with steam", "Face massage and finishing care"] },
+  { id: "salon-wax", title: "Full arms, legs & underarms wax", category: "salon-women", rating: 4.82, reviews: 980, duration: 90, price: 899, mrp: 1299, icon: "❋", tint: "rose", express: true, homeSizes: ["1 BHK", "2 BHK", "3 BHK", "Villa"], included: ["Sensitive-skin wax", "Pre & post-wax care", "Disposable hygiene kit"] },
+  { id: "salon-mani", title: "Classic manicure & pedicure", category: "salon-women", rating: 4.88, reviews: 745, duration: 80, price: 799, mrp: 1099, icon: "◌", tint: "rose", express: true, homeSizes: ["1 BHK", "2 BHK", "3 BHK", "Villa"], included: ["Nail shaping & cuticle care", "Soak, scrub and massage", "Polish of your choice"] },
+  { id: "mens-cut", title: "Precision haircut & beard style", category: "mens-grooming", rating: 4.84, reviews: 1640, duration: 55, price: 549, mrp: 749, icon: "✂", tint: "sand", express: true, homeSizes: ["1 BHK", "2 BHK", "3 BHK", "Villa"], included: ["Consultation with your stylist", "Haircut and beard sculpt", "Hot towel finish"] },
+  { id: "mens-massage", title: "Deep tissue massage at home", category: "mens-grooming", rating: 4.91, reviews: 620, duration: 60, price: 1299, mrp: 1699, icon: "◈", tint: "sand", express: false, homeSizes: ["1 BHK", "2 BHK", "3 BHK", "Villa"], included: ["60-minute therapist-led session", "Premium massage oil", "Fresh linens and hygiene kit"] },
+  { id: "ac-foam", title: "AC foam-jet service", category: "appliance", rating: 4.87, reviews: 2180, duration: 70, price: 699, mrp: 999, icon: "❄", tint: "blue", express: true, homeSizes: ["1 BHK", "2 BHK", "3 BHK", "Villa"], included: ["Indoor unit filter deep-clean", "Foam-jet coil wash", "Cooling & drainage check"] },
+  { id: "ac-repair", title: "AC diagnosis & repair visit", category: "appliance", rating: 4.79, reviews: 1350, duration: 60, price: 249, mrp: 399, icon: "⌁", tint: "blue", express: true, homeSizes: ["1 BHK", "2 BHK", "3 BHK", "Villa"], included: ["Complete system diagnosis", "Transparent repair estimate", "30-day repair warranty"] },
+  { id: "fridge-service", title: "Refrigerator check-up & care", category: "appliance", rating: 4.83, reviews: 540, duration: 60, price: 299, mrp: 449, icon: "▯", tint: "blue", express: false, homeSizes: ["1 BHK", "2 BHK", "3 BHK", "Villa"], included: ["Temperature and seal check", "Coil and drain inspection", "Written service report"] },
+  { id: "home-deepclean", title: "Full home deep clean · 2 BHK", category: "cleaning", rating: 4.89, reviews: 2860, duration: 240, price: 2899, mrp: 3699, icon: "✧", tint: "green", express: false, homeSizes: ["2 BHK", "3 BHK", "Villa"], included: ["Kitchen, bathrooms & bedrooms", "Doors, fans and reachable fixtures", "Plant-based cleaning supplies"] },
+  { id: "kitchen-clean", title: "Kitchen deep clean", category: "cleaning", rating: 4.85, reviews: 1740, duration: 120, price: 999, mrp: 1399, icon: "♨", tint: "green", express: true, homeSizes: ["1 BHK", "2 BHK", "3 BHK", "Villa"], included: ["Chimney exterior & cabinet fronts", "Tiles, sink and countertop", "Degreasing of high-touch surfaces"] },
+  { id: "bathroom-clean", title: "Bathroom descaling & refresh", category: "cleaning", rating: 4.81, reviews: 1120, duration: 70, price: 499, mrp: 699, icon: "◉", tint: "green", express: true, homeSizes: ["1 BHK", "2 BHK", "3 BHK", "Villa"], included: ["Hard-water stain treatment", "Sanitaryware & tile scrub", "Finishing disinfectant wipe"] },
+  { id: "electrician", title: "Electrician visit & fixes", category: "repairs", rating: 4.78, reviews: 1960, duration: 45, price: 199, mrp: 299, icon: "ϟ", tint: "amber", express: true, homeSizes: ["1 BHK", "2 BHK", "3 BHK", "Villa"], included: ["Switch and socket inspection", "Minor fixes included", "Parts quoted before replacement"] },
+  { id: "plumber", title: "Plumbing check & quick fixes", category: "repairs", rating: 4.80, reviews: 1420, duration: 50, price: 199, mrp: 299, icon: "⌁", tint: "amber", express: true, homeSizes: ["1 BHK", "2 BHK", "3 BHK", "Villa"], included: ["Leak and pressure diagnosis", "Minor plumbing fixes", "Clear quote for extra parts"] },
+  { id: "sofa-clean", title: "Sofa shampoo & refresh", category: "cleaning", rating: 4.84, reviews: 860, duration: 100, price: 899, mrp: 1199, icon: "▰", tint: "green", express: false, homeSizes: ["1 BHK", "2 BHK", "3 BHK", "Villa"], included: ["Vacuum and fabric assessment", "Low-moisture shampoo treatment", "Deodorize and quick-dry finish"] },
+  { id: "carpentry", title: "Carpenter visit & small repairs", category: "repairs", rating: 4.76, reviews: 790, duration: 45, price: 199, mrp: 299, icon: "⌑", tint: "amber", express: false, homeSizes: ["1 BHK", "2 BHK", "3 BHK", "Villa"], included: ["Door and cabinet inspection", "Minor alignment adjustments", "Hardware quoted separately"] }
+];
+
+const categoryNames = {
+  "salon-women": "Salon & Spa for Women", "mens-grooming": "Men's Grooming & Massage",
+  appliance: "AC & Appliance Care", cleaning: "Deep Home & Kitchen Cleaning",
+  repairs: "Electrician, Plumber & Carpentry", painting: "Painting & Wall Makeover",
+  water: "RO & Water Purifier Care", "smart-home": "Smart Home & Security Locks", pest: "Pest Control & Disinfection"
+};
+const rupees = (amount) => `₹${amount.toLocaleString("en-IN")}`;
+const serviceGrid = document.querySelector("#service-grid");
+const trendingTrack = document.querySelector("#trending-track");
+
+function renderServiceCard(service, compact = false) {
+  return `<article class="service-card${compact ? " trending-card" : ""}" data-service-id="${service.id}">
+    <div class="service-visual visual-${service.tint}"><span class="service-illustration" aria-hidden="true">${service.icon}</span><span class="visual-caption">${categoryNames[service.category]}</span>${service.express ? '<span class="express-badge">⚡ 90 min</span>' : ""}</div>
+    <div class="service-card-body">
+      <div class="rating-line"><span>★ ${service.rating}</span><small>(${service.reviews.toLocaleString("en-IN")} reviews)</small></div>
+      <h4>${service.title}</h4>
+      <p class="service-meta">${service.duration} min <span>·</span> At your home</p>
+      <div class="price-row"><strong>${rupees(service.price)}</strong><del>${rupees(service.mrp)}</del><span class="save-badge">Save ${Math.round((1 - service.price / service.mrp) * 100)}%</span></div>
+      <ul class="inclusions">${service.included.slice(0, 3).map((item) => `<li>${item}</li>`).join("")}</ul>
+      <div class="card-actions"><button type="button" class="details-button" data-details="${service.id}">View Process & Details</button><button type="button" class="select-button" data-select="${service.id}">+ Select</button></div>
+    </div>
+  </article>`;
+}
+
+function renderInitialCatalog() {
+  serviceGrid.innerHTML = services.map((service) => renderServiceCard(service)).join("");
+  trendingTrack.innerHTML = services.slice(0, 6).map((service) => renderServiceCard(service, true)).join("");
+}
+renderInitialCatalog();
+document.querySelector("#trend-prev").addEventListener("click", () => trendingTrack.scrollBy({ left: -250, behavior: "smooth" }));
+document.querySelector("#trend-next").addEventListener("click", () => trendingTrack.scrollBy({ left: 250, behavior: "smooth" }));
