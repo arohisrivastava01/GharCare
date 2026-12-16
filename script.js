@@ -1,0 +1,1 @@
+/* GharCare interactions are initialized here. */
