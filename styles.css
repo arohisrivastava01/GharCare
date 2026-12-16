@@ -10,6 +10,10 @@
   --teal-pale: #E7F3F0;
   --amber: #D97706;
   --amber-pale: #FFF4E5;
+  --brand-navy: #0E2A47;
+  --brand-teal: #0F8B78;
+  --brand-amber: #F59E0B;
+  --brand-surface: #FFFFFF;
   --danger: #B91C1C;
   --radius-sm: 10px;
   --radius-md: 16px;
@@ -25,14 +29,16 @@ body { margin: 0; background: var(--ivory); color: var(--ink); font-family: var(
 button, input, select, textarea { font: inherit; }
 button { color: inherit; }
 a { color: inherit; }
-button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px solid rgb(15 118 110 / 35%); outline-offset: 3px; }
+button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px solid rgb(15 139 120 / 35%); outline-offset: 3px; }
 .skip-link { position: fixed; z-index: 50; top: 8px; left: 8px; padding: 10px 14px; transform: translateY(-150%); border-radius: 8px; background: var(--ink); color: white; }
 .skip-link:focus { transform: translateY(0); }
 .topbar { position: sticky; z-index: 20; top: 0; border-bottom: 1px solid var(--line); background: rgb(255 255 255 / 94%); backdrop-filter: blur(16px); }
 .topbar-inner { width: min(1240px, calc(100% - 48px)); min-height: 76px; margin: auto; display: flex; align-items: center; gap: 34px; }
-.brand { display: inline-flex; align-items: center; gap: 9px; color: var(--teal); font: 800 24px/1 var(--font-display); letter-spacing: -1.3px; text-decoration: none; }
-.brand-mark { width: 39px; height: 39px; }
-.brand-light { color: var(--ink); font-weight: 500; }
+.brand { display: inline-flex; align-items: center; gap: 9px; color: var(--brand-teal); font: 800 24px/1 var(--font-display); letter-spacing: -1.3px; text-decoration: none; transition: transform .16s ease; }
+.brand:hover { transform: translateY(-1px); }
+.brand:active { transform: translateY(0); }
+.brand-mark { width: 39px; height: 39px; flex: 0 0 auto; border-radius: 8px; background: var(--brand-surface); object-fit: contain; }
+.brand-light { color: var(--brand-navy); font-weight: 500; }
 .location-trigger { min-width: 220px; display: flex; align-items: center; gap: 10px; padding: 9px 13px; border: 0; border-radius: 12px; background: transparent; text-align: left; cursor: pointer; }
 .location-trigger:hover, .header-action:hover { background: var(--ivory); }
 .location-pin { color: var(--teal); font-size: 25px; line-height: 1; }
@@ -49,7 +55,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .account-link:hover { background: var(--ivory); }
 .membership-chip { display: flex; flex-wrap: wrap; gap: 5px; margin: 8px 0; padding: 10px; border-radius: 9px; background: var(--teal-pale); color: var(--teal-dark); font-size: 12px; font-weight: 700; }
 .membership-chip small { width: 100%; color: var(--muted); font-size: 10px; font-weight: 500; }
-.login-symbol { width: 46px; height: 46px; display: grid; place-items: center; margin-bottom: 16px; border-radius: 15px; background: var(--teal-pale); color: var(--teal); font-size: 24px; }
+.login-logo { display: block; width: 150px; height: 126px; margin-bottom: 16px; border-radius: 14px; background: var(--brand-surface); object-fit: contain; }
 .phone-field { display: flex; align-items: center; gap: 9px; }
 .phone-field > span { min-width: 43px; padding: 12px 0; border-bottom: 1px solid var(--line); color: var(--muted); font-weight: 700; }
 .phone-field .form-control { flex: 1; }
@@ -145,7 +151,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .toggle-track::before { position: absolute; top: 3px; left: 3px; width: 19px; height: 19px; border-radius: 50%; background: white; box-shadow: 0 1px 3px #0002; content: ""; transition: transform .2s; }
 .plus-toggle input:checked + .toggle-track { background: var(--teal); }
 .plus-toggle input:checked + .toggle-track::before { transform: translateX(18px); }
-.plus-toggle input:focus-visible + .toggle-track { outline: 3px solid rgb(15 118 110 / 35%); outline-offset: 3px; }
+.plus-toggle input:focus-visible + .toggle-track { outline: 3px solid rgb(15 139 120 / 35%); outline-offset: 3px; }
 .summary-discounts { display: grid; gap: 5px; padding: 8px 0; color: var(--teal); font-size: 9px; }
 .summary-discounts:empty { display: none; }
 .summary-discounts span { display: flex; justify-content: space-between; }
@@ -323,8 +329,9 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .bookings-empty p { margin: 6px 0 15px; color: var(--muted); font-size: 12px; }
 .site-footer { padding: 46px max(24px, calc((100% - 1160px) / 2)) 17px; background: #EDEFE9; }
 .footer-main { display: grid; grid-template-columns: 1.65fr repeat(3, 1fr) 1.2fr; gap: 30px; padding-bottom: 35px; }
-.footer-brand { font-size: 22px; }
-.footer-brand .brand-mark { width: 34px; height: 34px; }
+.footer-logo-link { display: inline-flex; border-radius: 14px; transition: transform .16s ease, box-shadow .16s ease; }
+.footer-logo-link:hover { transform: translateY(-1px); box-shadow: 0 8px 20px rgb(14 42 71 / 10%); }
+.footer-logo { display: block; width: 140px; height: 118px; padding: 6px; border-radius: 14px; background: var(--brand-surface); object-fit: contain; }
 .footer-brand-column > p { max-width: 270px; margin: 14px 0; color: #596777; font-size: 11px; line-height: 1.7; }
 .footer-trust { color: var(--teal-dark); font-size: 9px; font-weight: 600; }
 .footer-column { display: grid; align-content: start; gap: 10px; }
@@ -486,7 +493,15 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .button-outline { border-color: var(--line); background: white; color: var(--ink); }
 .button-outline:hover { border-color: var(--teal); }
 
-@media (max-width: 650px) {
+@media (max-width: 992px) {
+  .topbar-inner { gap: 10px; }
+  .location-trigger { min-width: 180px; padding-right: 5px; padding-left: 5px; }
+  .service-search { min-width: 110px; }
+  .header-actions { gap: 6px; }
+  .header-action { padding: 0 7px; }
+}
+
+@media (max-width: 740px) {
   .topbar-inner { width: calc(100% - 28px); min-height: 65px; gap: 10px; }
   .brand { gap: 5px; font-size: 21px; }
   .brand-mark { width: 33px; height: 33px; }
