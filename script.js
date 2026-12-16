@@ -275,6 +275,7 @@ let activeCategory = "all";
 let activeSearch = "";
 let selectedHomeSize = "1 BHK";
 const cart = new Map();
+let membershipEnabled = false;
 
 function renderServiceCard(service, compact = false) {
   return `<article class="service-card${compact ? " trending-card" : ""}" data-service-id="${service.id}">
@@ -330,6 +331,8 @@ function updateBookingSummary() {
   const entries = [...cart.entries()];
   const count = entries.reduce((sum, [, line]) => sum + line.quantity, 0);
   const subtotal = entries.reduce((sum, [id, line]) => sum + serviceLineTotal(id, line), 0);
+  const memberSavings = membershipEnabled ? entries.reduce((sum, [id, line]) => sum + services.find((service) => service.id === id).price * line.quantity * 0.15, 0) : 0;
+  const membershipFee = membershipEnabled ? 199 : 0;
   document.querySelector("#bag-count").textContent = count;
   document.querySelector("#summary-item-count").textContent = count ? `${count} service${count === 1 ? "" : "s"} selected` : "Nothing selected yet";
   document.querySelector("#summary-empty").hidden = count > 0;
@@ -337,7 +340,8 @@ function updateBookingSummary() {
     const service = services.find((item) => item.id === id);
     return `<div class="mini-line"><span>${service.title} <b>× ${line.quantity}</b></span><strong>${rupees(serviceLineTotal(id, line))}</strong></div>`;
   }).join("");
-  document.querySelector("#mini-total").textContent = rupees(subtotal);
+  document.querySelector("#summary-discounts").innerHTML = `${memberSavings ? `<span><b>GharCare Plus savings</b><strong>−${rupees(Math.round(memberSavings))}</strong></span>` : ""}${membershipFee ? `<span><b>Plus · 3 months</b><strong>${rupees(membershipFee)}</strong></span>` : ""}`;
+  document.querySelector("#mini-total").textContent = rupees(Math.max(0, Math.round(subtotal - memberSavings + membershipFee)));
   document.querySelector("#summary-continue").disabled = count === 0;
 }
 function serviceLineTotal(serviceId, line) {
@@ -399,4 +403,8 @@ document.querySelector("#detail-addons").addEventListener("change", (event) => {
   cart.set(activeDetailService.id, existing);
   setServiceQuantity(activeDetailService.id, 0);
   document.querySelector("#detail-price").textContent = rupees(serviceLineTotal(activeDetailService.id, cart.get(activeDetailService.id)));
+});
+document.querySelector("#membership-toggle").addEventListener("change", (event) => {
+  membershipEnabled = event.target.checked;
+  updateBookingSummary();
 });
