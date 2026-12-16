@@ -28,3 +28,9 @@ This is a front-end demonstration, not a live marketplace. OTP, payment, current
 ## Accessibility
 
 The interface uses semantic landmarks, labeled form controls, keyboard-operable buttons, visible focus states, and responsive layouts. Dialogs can be closed with Escape, and interactive controls expose accessible names.
+
+## Branding & Logo Assets
+
+- `assets/images/gharcare-logo.png` is the full GharCare wordmark, used in the sign-in dialog and footer.
+- `assets/images/gharcare-icon.png` is the square emblem used in the header and as the favicon and touch icon.
+- Keep the logo images on a white surface and use `object-fit: contain` with their natural proportions when adding them to new views.
