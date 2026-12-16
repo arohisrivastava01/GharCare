@@ -657,6 +657,9 @@ document.querySelector("#confirm-booking").addEventListener("click", () => {
     payment: document.querySelector('input[name="payment-method"]:checked').value,
     total: total.grandTotal,
     status: "Booking Confirmed",
+    statusIndex: 0,
+    arrivalOtp: String(Math.floor(1000 + Math.random() * 9000)),
+    specialist: { name: "Aarav Mehta", role: "Verified home-care specialist", rating: 4.9, jobs: 860 },
     items: [...cart.entries()].map(([id, line]) => ({
       serviceId: id,
       title: services.find((service) => service.id === id).title,
@@ -675,9 +678,116 @@ document.querySelector("#confirm-booking").addEventListener("click", () => {
   document.querySelector("#coupon-input").value = "";
   document.querySelector("#coupon-message").textContent = "";
   updateBookingSummary();
+  renderBookings();
   document.querySelector("#checkout-form").hidden = true;
   document.querySelector("#checkout-success").hidden = false;
   document.querySelector("#booking-success-message").textContent = `Booking ${booking.id} is confirmed for ${booking.dateLabel} between ${booking.slot}. We'll see you at ${booking.address}.`;
   document.querySelector("#checkout-done").focus();
 });
 document.querySelector("#checkout-done").addEventListener("click", () => closeDialog(checkoutDialog));
+
+const bookingStatuses = ["Booking Confirmed", "Specialist Assigned", "On the Way", "In Progress", "Completed"];
+const bookingList = document.querySelector("#booking-list");
+function escapeHTML(value) {
+  return String(value).replace(/[&<>"']/g, (character) => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+  })[character]);
+}
+function readBookings() {
+  const saved = localStorage.getItem("gharcare.bookings");
+  if (!saved) return [];
+  try {
+    const records = JSON.parse(saved);
+    if (!Array.isArray(records)) throw new TypeError("Saved bookings are not a list.");
+    return records.filter((booking) => booking && typeof booking.id === "string" && Array.isArray(booking.items));
+  } catch (error) {
+    console.warn("GharCare could not read saved bookings.", error);
+    return [];
+  }
+}
+function saveBookings(bookings) {
+  localStorage.setItem("gharcare.bookings", JSON.stringify(bookings));
+}
+function getRescheduleDates() {
+  return Array.from({ length: 7 }, (_, index) => {
+    const date = new Date();
+    date.setHours(12, 0, 0, 0);
+    date.setDate(date.getDate() + index);
+    const value = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;
+    const label = `${index === 0 ? "Today" : index === 1 ? "Tomorrow" : date.toLocaleDateString("en-IN", { weekday: "short" })}, ${date.getDate()} ${date.toLocaleDateString("en-IN", { month: "short" })}`;
+    return { value, label };
+  });
+}
+function renderBookings() {
+  const bookings = readBookings();
+  document.querySelector("#booking-count").textContent = `${bookings.length} ${bookings.length === 1 ? "booking" : "bookings"}`;
+  document.querySelector("#bookings-empty").hidden = bookings.length > 0;
+  bookingList.innerHTML = bookings.map((booking) => {
+    const statusIndex = Number.isInteger(booking.statusIndex) ? Math.min(4, Math.max(0, booking.statusIndex)) : 0;
+    const cancelled = booking.status === "Cancelled";
+    const specialist = booking.specialist || { name: "Aarav Mehta", role: "Verified home-care specialist", rating: 4.9, jobs: 860 };
+    const initials = specialist.name.split(/\s+/).map((part) => part[0]).slice(0, 2).join("");
+    const items = booking.items.map((item) => `<li><span>${escapeHTML(item.title)} × ${item.quantity}</span><span>${(item.addons || []).length ? `${item.addons.length} add-on${item.addons.length === 1 ? "" : "s"}` : "Service"}</span></li>`).join("");
+    const timeline = cancelled
+      ? '<div class="booking-empty-timeline">This booking was cancelled. Choose another service whenever you are ready.</div>'
+      : `<div class="timeline-wrap"><ol class="status-timeline">${bookingStatuses.map((status, index) => `<li class="timeline-step${index < statusIndex ? " is-done" : ""}${index === statusIndex ? " is-current" : ""}"><span class="timeline-dot">${index < statusIndex ? "✓" : index + 1}</span><span>${status}</span></li>`).join("")}</ol></div>`;
+    const rescheduleDates = getRescheduleDates().map((date) => `<option value="${date.value}">${date.label}</option>`).join("");
+    return `<article class="booking-card" data-booking-card="${escapeHTML(booking.id)}">
+      <div class="booking-card-head"><div><h3>${items ? booking.items.map((item) => escapeHTML(item.title)).join(", ") : "Home service"}</h3><p class="booking-reference">Ref ${escapeHTML(booking.id)} · ${escapeHTML(booking.dateLabel || booking.date)}</p></div><span class="booking-status-pill${cancelled ? " cancelled" : ""}">${cancelled ? "Cancelled" : bookingStatuses[statusIndex]}</span></div>
+      <div class="booking-detail-row"><span>◷ <b>${escapeHTML(booking.dateLabel || booking.date)} · ${escapeHTML(booking.slot)}</b></span><span>⌂ ${escapeHTML(booking.address)}</span><span>₹ <b>${rupees(Number(booking.total) || 0)}</b></span></div>
+      <ul class="booking-item-list">${items}</ul>
+      ${cancelled ? "" : `<div class="specialist-card"><span class="specialist-avatar">${escapeHTML(initials)}</span><span class="specialist-info"><strong>${escapeHTML(specialist.name)} <span class="verified-mark">✓</span></strong><small>${escapeHTML(specialist.role)} · ${specialist.jobs} visits</small><span class="specialist-rating">★ ${specialist.rating} · Verified</span></span><span class="security-code"><small>ARRIVAL SECURITY OTP</small><strong>${escapeHTML(booking.arrivalOtp || "— — — —")}</strong></span></div><p class="security-note">Share this code with your specialist only when they arrive.</p>`}
+      ${timeline}
+      <div class="booking-actions">
+        ${cancelled ? "" : `<button type="button" class="booking-action primary" data-advance-booking="${escapeHTML(booking.id)}" ${statusIndex === 4 ? "disabled" : ""}>${statusIndex === 4 ? "Service completed" : "Update demo status →"}</button><button type="button" class="booking-action" data-toggle-reschedule="${escapeHTML(booking.id)}" ${statusIndex >= 3 ? "disabled" : ""}>Reschedule</button><button type="button" class="booking-action danger" data-cancel-booking="${escapeHTML(booking.id)}" ${statusIndex >= 3 ? "disabled" : ""}>Cancel booking</button>`}
+      </div>
+      ${cancelled ? "" : `<div class="reschedule-panel" data-reschedule-panel="${escapeHTML(booking.id)}" hidden><label>New day<select data-reschedule-date="${escapeHTML(booking.id)}">${rescheduleDates}</select></label><label>Arrival window<select data-reschedule-slot="${escapeHTML(booking.id)}"><option>8:00 AM – 10:00 AM</option><option>10:00 AM – 12:00 PM</option><option>12:00 PM – 2:00 PM</option><option>2:00 PM – 4:00 PM</option><option>4:00 PM – 6:00 PM</option></select></label><button type="button" class="booking-action primary" data-save-reschedule="${escapeHTML(booking.id)}">Save new time</button></div>`}
+    </article>`;
+  }).join("");
+}
+bookingList.addEventListener("click", (event) => {
+  const advance = event.target.closest("[data-advance-booking]");
+  const toggleReschedule = event.target.closest("[data-toggle-reschedule]");
+  const saveReschedule = event.target.closest("[data-save-reschedule]");
+  const cancelBooking = event.target.closest("[data-cancel-booking]");
+  if (advance) {
+    const bookings = readBookings();
+    const booking = bookings.find((item) => item.id === advance.dataset.advanceBooking);
+    if (booking) {
+      booking.statusIndex = Math.min(4, (booking.statusIndex || 0) + 1);
+      booking.status = bookingStatuses[booking.statusIndex];
+      saveBookings(bookings);
+      renderBookings();
+    }
+  }
+  if (toggleReschedule) {
+    const panel = bookingList.querySelector(`[data-reschedule-panel="${CSS.escape(toggleReschedule.dataset.toggleReschedule)}"]`);
+    if (panel) panel.hidden = !panel.hidden;
+  }
+  if (saveReschedule) {
+    const bookings = readBookings();
+    const booking = bookings.find((item) => item.id === saveReschedule.dataset.saveReschedule);
+    if (!booking) return;
+    const card = saveReschedule.closest(".booking-card");
+    const date = card.querySelector(`[data-reschedule-date="${CSS.escape(booking.id)}"]`);
+    const slot = card.querySelector(`[data-reschedule-slot="${CSS.escape(booking.id)}"]`);
+    const choice = getRescheduleDates().find((item) => item.value === date.value);
+    booking.date = date.value;
+    booking.dateLabel = choice ? choice.label : date.value;
+    booking.slot = slot.value;
+    booking.statusIndex = 0;
+    booking.status = bookingStatuses[0];
+    saveBookings(bookings);
+    renderBookings();
+  }
+  if (cancelBooking) {
+    const bookings = readBookings();
+    const booking = bookings.find((item) => item.id === cancelBooking.dataset.cancelBooking);
+    if (booking && window.confirm(`Cancel booking ${booking.id}?`)) {
+      booking.status = "Cancelled";
+      saveBookings(bookings);
+      renderBookings();
+    }
+  }
+});
+renderBookings();
