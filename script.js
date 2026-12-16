@@ -235,6 +235,33 @@ const services = [
   ,{ id: "plumbing-drain", title: "Drain unclogging visit", category: "repairs", rating: 4.77, reviews: 609, duration: 40, price: 249, mrp: 349, icon: "⌁", tint: "blue", express: true, homeSizes: ["1 BHK", "2 BHK", "3 BHK", "Villa"], included: ["Blockage diagnosis", "Standard drain clearing", "Flow check and care tips"] }
 ];
 
+const serviceAddons = {
+  appliance: [
+    { id: "gas-topup", title: "AC gas top-up", description: "Gas level check and top-up if needed", price: 799 },
+    { id: "anti-rust", title: "Anti-rust coating", description: "Protective coat for the outdoor unit", price: 399 }
+  ],
+  cleaning: [
+    { id: "stain-removal", title: "Deep stain removal", description: "Target stubborn spots on selected surfaces", price: 299 },
+    { id: "fridge-clean", title: "Inside-fridge refresh", description: "Shelves and interior cleaned by hand", price: 249 }
+  ],
+  "salon-women": [
+    { id: "head-massage", title: "Relaxing head massage", description: "An extra 15-minute unwind", price: 199 },
+    { id: "hand-mask", title: "Nourishing hand mask", description: "Hydrating finish for hands", price: 149 }
+  ],
+  "mens-grooming": [
+    { id: "head-massage", title: "Relaxing head massage", description: "An extra 15-minute unwind", price: 199 },
+    { id: "face-mask", title: "Cooling face mask", description: "A soothing post-grooming finish", price: 149 }
+  ],
+  repairs: [
+    { id: "safety-check", title: "Home safety check", description: "Quick check of nearby fittings", price: 149 },
+    { id: "priority-parts", title: "Priority parts sourcing", description: "Sourcing assistance for common parts", price: 99 }
+  ],
+  painting: [{ id: "sample-pots", title: "Two paint sample pots", description: "Try your selected shades at home", price: 199 }],
+  water: [{ id: "filter-sanitise", title: "Tank sanitisation", description: "Sanitise the purifier storage tank", price: 249 }],
+  "smart-home": [{ id: "device-pairing", title: "Add one device pairing", description: "Connect another compatible device", price: 199 }],
+  pest: [{ id: "followup-visit", title: "Follow-up visit", description: "One scheduled follow-up inspection", price: 299 }]
+};
+
 const categoryNames = {
   "salon-women": "Salon & Spa for Women", "mens-grooming": "Men's Grooming & Massage",
   appliance: "AC & Appliance Care", cleaning: "Deep Home & Kitchen Cleaning",
@@ -302,21 +329,26 @@ document.addEventListener("gharcare:home-size", ({ detail }) => {
 function updateBookingSummary() {
   const entries = [...cart.entries()];
   const count = entries.reduce((sum, [, line]) => sum + line.quantity, 0);
-  const subtotal = entries.reduce((sum, [id, line]) => sum + services.find((service) => service.id === id).price * line.quantity, 0);
+  const subtotal = entries.reduce((sum, [id, line]) => sum + serviceLineTotal(id, line), 0);
   document.querySelector("#bag-count").textContent = count;
   document.querySelector("#summary-item-count").textContent = count ? `${count} service${count === 1 ? "" : "s"} selected` : "Nothing selected yet";
   document.querySelector("#summary-empty").hidden = count > 0;
   document.querySelector("#summary-items").innerHTML = entries.map(([id, line]) => {
     const service = services.find((item) => item.id === id);
-    return `<div class="mini-line"><span>${service.title} <b>× ${line.quantity}</b></span><strong>${rupees(service.price * line.quantity)}</strong></div>`;
+    return `<div class="mini-line"><span>${service.title} <b>× ${line.quantity}</b></span><strong>${rupees(serviceLineTotal(id, line))}</strong></div>`;
   }).join("");
   document.querySelector("#mini-total").textContent = rupees(subtotal);
   document.querySelector("#summary-continue").disabled = count === 0;
 }
+function serviceLineTotal(serviceId, line) {
+  const service = services.find((item) => item.id === serviceId);
+  const addonTotal = (serviceAddons[service.category] || []).reduce((sum, addon) => sum + (line.addons?.[addon.id] ? addon.price : 0), 0);
+  return (service.price + addonTotal) * line.quantity;
+}
 function setServiceQuantity(serviceId, delta = 1) {
   const quantity = (cart.get(serviceId)?.quantity || 0) + delta;
   if (quantity <= 0) cart.delete(serviceId);
-  else cart.set(serviceId, { quantity, addons: {} });
+  else cart.set(serviceId, { ...cart.get(serviceId), quantity, addons: cart.get(serviceId)?.addons || {} });
   renderFilteredServices();
   trendingTrack.innerHTML = services.slice(0, 6).map((service) => renderServiceCard(service, true)).join("");
   updateBookingSummary();
@@ -344,12 +376,27 @@ function showServiceDetails(serviceId) {
       : service.category.includes("salon") || service.category === "mens-grooming" ? ["Sanitized professional kit", "Fresh disposable linens", "Skin-safe products"]
         : ["Professional-grade toolkit", "Protective shoe covers", "Safety & hygiene kit"];
   document.querySelector("#detail-equipment").innerHTML = equipment.map((item) => `<span>${item}</span>`).join("");
+  const line = cart.get(service.id);
+  document.querySelector("#detail-addons").innerHTML = (serviceAddons[service.category] || []).map((addon) => `
+    <label class="addon-option">
+      <input type="checkbox" data-addon="${addon.id}" ${line?.addons?.[addon.id] ? "checked" : ""}>
+      <span>${addon.title}<small>${addon.description}</small></span><strong>+${rupees(addon.price)}</strong>
+    </label>`).join("") || '<p class="dialog-intro">No add-ons are available for this package.</p>';
   document.querySelector("#detail-review").textContent = `“The professional was on time, explained each step, and left everything feeling fresh. Would book again.”`;
-  document.querySelector("#detail-price").textContent = rupees(service.price);
+  document.querySelector("#detail-price").textContent = rupees(serviceLineTotal(service.id, line || { quantity: 1, addons: {} }));
   openDialog(document.querySelector("#detail-dialog"));
 }
 document.querySelector("#detail-add").addEventListener("click", () => {
   if (!activeDetailService) return;
   setServiceQuantity(activeDetailService.id, 1);
   closeDialog(document.querySelector("#detail-dialog"));
+});
+document.querySelector("#detail-addons").addEventListener("change", (event) => {
+  const checkbox = event.target.closest("[data-addon]");
+  if (!checkbox || !activeDetailService) return;
+  const existing = cart.get(activeDetailService.id) || { quantity: 1, addons: {} };
+  existing.addons[checkbox.dataset.addon] = checkbox.checked;
+  cart.set(activeDetailService.id, existing);
+  setServiceQuantity(activeDetailService.id, 0);
+  document.querySelector("#detail-price").textContent = rupees(serviceLineTotal(activeDetailService.id, cart.get(activeDetailService.id)));
 });

@@ -71,6 +71,13 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .process-list li::before { width: 28px; height: 28px; display: grid; place-items: center; border-radius: 50%; background: var(--ivory); color: var(--teal); content: counter(process); font-size: 11px; font-weight: 700; }
 .equipment-tags { display: flex; flex-wrap: wrap; gap: 7px; }
 .equipment-tags span { padding: 7px 9px; border-radius: 7px; background: var(--ivory); color: #536171; font-size: 10px; }
+.addon-list { display: grid; gap: 7px; }
+.addon-option { display: flex; align-items: center; gap: 9px; padding: 10px; border: 1px solid var(--line); border-radius: 10px; cursor: pointer; }
+.addon-option:has(input:checked) { border-color: #9BC9BE; background: #F3F9F6; }
+.addon-option input { accent-color: var(--teal); }
+.addon-option span { flex: 1; display: grid; gap: 2px; font-size: 11px; font-weight: 600; }
+.addon-option small { color: var(--muted); font-size: 9px; font-weight: 400; }
+.addon-option strong { color: var(--teal-dark); font-size: 11px; }
 .review-snippet { padding: 12px; border: 1px solid var(--line); border-radius: 11px; }
 .review-snippet > span { color: var(--amber); font-size: 12px; }
 .review-snippet p { margin: 5px 0; color: #536171; font-size: 12px; }
