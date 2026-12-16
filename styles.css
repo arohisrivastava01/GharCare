@@ -41,6 +41,14 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .location-copy strong { font-size: 13px; font-weight: 600; }
 .chevron { margin-left: auto; color: var(--muted); }
 .header-actions { display: flex; align-items: center; gap: 12px; margin-left: auto; }
+.service-search { flex: 1; min-width: 150px; max-width: 390px; height: 44px; display: flex; align-items: center; gap: 9px; padding: 0 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--ivory); transition: border-color .2s, box-shadow .2s, max-width .2s; }
+.service-search:focus-within { max-width: 460px; border-color: var(--teal); background: white; box-shadow: 0 0 0 3px rgb(15 118 110 / 8%); }
+.search-icon { color: var(--teal); font-size: 24px; line-height: 1; }
+.service-search input { width: 100%; min-width: 0; border: 0; outline: 0; background: transparent; color: var(--ink); font-size: 12px; }
+.service-search input::placeholder { color: #64748B; opacity: 1; }
+.service-search input:focus-visible { outline: 0; }
+.service-search button { width: 27px; height: 27px; flex: 0 0 27px; border: 0; border-radius: 50%; background: #E8ECEF; font-size: 18px; line-height: 1; cursor: pointer; }
+.service-search button[hidden] { display: none; }
 .header-action, .bag-pill { min-height: 42px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; border: 0; border-radius: 999px; background: transparent; font-size: 13px; font-weight: 600; cursor: pointer; }
 .header-action { padding: 0 12px; }
 .header-action > span:first-child, .bag-pill > span:first-child { color: var(--teal); font-size: 19px; }
@@ -70,11 +78,14 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   .topbar-inner { width: calc(100% - 28px); min-height: 65px; gap: 10px; }
   .brand { gap: 5px; font-size: 21px; }
   .brand-mark { width: 33px; height: 33px; }
-  .location-trigger { min-width: 0; max-width: 170px; gap: 6px; padding: 7px; }
+  .location-trigger { min-width: 0; max-width: 142px; gap: 6px; padding: 7px 3px; }
   .location-pin { font-size: 20px; }
   .location-copy small { font-size: 8px; }
   .location-copy strong { max-width: 112px; overflow: hidden; font-size: 11px; text-overflow: ellipsis; white-space: nowrap; }
   .header-actions { gap: 5px; }
+  .service-search { position: absolute; top: 72px; left: 14px; right: 14px; z-index: 1; max-width: none; height: 41px; background: white; box-shadow: 0 5px 16px rgb(30 41 59 / 7%); }
+  .service-search:focus-within { max-width: none; }
+  .topbar-inner { margin-bottom: 56px; }
   .header-action { width: 38px; padding: 0; }
   .header-action > span:last-child { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); }
   .bag-pill { min-height: 38px; gap: 4px; padding-left: 9px; font-size: 0; }

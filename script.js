@@ -5,6 +5,9 @@ const locationOutput = document.querySelector("#header-location");
 const citySelect = document.querySelector("#city-select");
 const addressInput = document.querySelector("#address-input");
 const locationError = document.querySelector("#location-error");
+const searchForm = document.querySelector("#service-search");
+const searchInput = document.querySelector("#service-query");
+const clearSearchButton = document.querySelector("#clear-search");
 
 function openDialog(dialog) {
   dialog.hidden = false;
@@ -67,4 +70,31 @@ locationDialog.addEventListener("click", (event) => {
 });
 document.addEventListener("keydown", (event) => {
   if (event.key === "Escape") document.querySelectorAll(".modal-backdrop:not([hidden])").forEach(closeDialog);
+});
+
+const searchHints = [
+  'Search "AC foam-jet service"',
+  'Search "full home deep clean"',
+  'Search "salon packages"',
+  'Search "electrician near me"'
+];
+let hintIndex = 0;
+const hintTimer = window.setInterval(() => {
+  if (document.activeElement !== searchInput && !searchInput.value) {
+    hintIndex = (hintIndex + 1) % searchHints.length;
+    searchInput.placeholder = searchHints[hintIndex];
+  }
+}, 3200);
+searchInput.addEventListener("input", () => {
+  clearSearchButton.hidden = !searchInput.value;
+  document.dispatchEvent(new CustomEvent("gharcare:search", { detail: searchInput.value.trim() }));
+});
+clearSearchButton.addEventListener("click", () => {
+  searchInput.value = "";
+  searchInput.dispatchEvent(new Event("input", { bubbles: true }));
+  searchInput.focus();
+});
+searchForm.addEventListener("submit", (event) => {
+  event.preventDefault();
+  document.querySelector("#services")?.scrollIntoView({ behavior: "smooth" });
 });
