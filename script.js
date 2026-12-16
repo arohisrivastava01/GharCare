@@ -583,3 +583,101 @@ document.addEventListener("keydown", (event) => {
   if (event.key === "Escape" && !bagDrawer.hidden) closeBagDrawer();
 });
 updateBookingSummary();
+
+const checkoutDialog = document.querySelector("#checkout-dialog");
+let selectedDate = "";
+let selectedDateLabel = "";
+let selectedSlot = "8:00 AM – 10:00 AM";
+function renderAvailableDates() {
+  const dateOptions = document.querySelector("#date-options");
+  const days = Array.from({ length: 7 }, (_, index) => {
+    const date = new Date();
+    date.setHours(12, 0, 0, 0);
+    date.setDate(date.getDate() + index);
+    const isoDate = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;
+    return {
+      date: isoDate,
+      weekday: index === 0 ? "Today" : index === 1 ? "Tomorrow" : date.toLocaleDateString("en-IN", { weekday: "short" }),
+      day: date.getDate(),
+      month: date.toLocaleDateString("en-IN", { month: "short" })
+    };
+  });
+  if (!selectedDate || !days.some((day) => day.date === selectedDate)) {
+    selectedDate = days[0].date;
+    selectedDateLabel = "Today";
+  }
+  dateOptions.innerHTML = days.map((day) => `<button type="button" class="date-option${day.date === selectedDate ? " is-selected" : ""}" data-date="${day.date}" data-date-label="${day.weekday}, ${day.day} ${day.month}"><span>${day.weekday}</span><strong>${day.day}</strong><span>${day.month}</span></button>`).join("");
+}
+function openCheckout() {
+  if (!cart.size) return;
+  document.querySelector("#checkout-form").hidden = false;
+  document.querySelector("#checkout-success").hidden = true;
+  document.querySelector("#checkout-error").textContent = "";
+  document.querySelector("#booking-address").value = localStorage.getItem(LOCATION_KEY) || "";
+  document.querySelector("#checkout-total").textContent = rupees(calculateTotals().grandTotal);
+  renderAvailableDates();
+  closeBagDrawer();
+  openDialog(checkoutDialog);
+}
+document.querySelector("#checkout-button").addEventListener("click", openCheckout);
+document.querySelector("#date-options").addEventListener("click", (event) => {
+  const button = event.target.closest("[data-date]");
+  if (!button) return;
+  selectedDate = button.dataset.date;
+  selectedDateLabel = button.dataset.dateLabel;
+  document.querySelectorAll(".date-option").forEach((dateOption) => dateOption.classList.toggle("is-selected", dateOption === button));
+});
+document.querySelector("#slot-options").addEventListener("click", (event) => {
+  const button = event.target.closest("[data-slot]");
+  if (!button) return;
+  selectedSlot = button.dataset.slot;
+  document.querySelectorAll(".slot-option").forEach((slot) => slot.classList.toggle("is-selected", slot === button));
+});
+document.querySelector("#confirm-booking").addEventListener("click", () => {
+  const address = document.querySelector("#booking-address").value.trim();
+  const error = document.querySelector("#checkout-error");
+  if (!selectedDate || !selectedSlot) {
+    error.textContent = "Choose a date and arrival window.";
+    return;
+  }
+  if (address.length < 6) {
+    error.textContent = "Enter a complete service address.";
+    document.querySelector("#booking-address").focus();
+    return;
+  }
+  const total = calculateTotals();
+  const booking = {
+    id: `GC-${Date.now().toString().slice(-8)}`,
+    createdAt: new Date().toISOString(),
+    date: selectedDate,
+    dateLabel: selectedDateLabel,
+    slot: selectedSlot,
+    address,
+    landmark: document.querySelector("#booking-landmark").value.trim(),
+    payment: document.querySelector('input[name="payment-method"]:checked').value,
+    total: total.grandTotal,
+    status: "Booking Confirmed",
+    items: [...cart.entries()].map(([id, line]) => ({
+      serviceId: id,
+      title: services.find((service) => service.id === id).title,
+      quantity: line.quantity,
+      addons: Object.keys(line.addons || {}).filter((addonId) => line.addons[addonId])
+    }))
+  };
+  const previousBookings = JSON.parse(localStorage.getItem("gharcare.bookings") || "[]");
+  localStorage.setItem("gharcare.bookings", JSON.stringify([booking, ...previousBookings]));
+  localStorage.setItem(LOCATION_KEY, address);
+  locationOutput.textContent = address;
+  document.querySelector("#saved-address-value").textContent = address;
+  cart.clear();
+  couponCode = "";
+  localStorage.removeItem(COUPON_KEY);
+  document.querySelector("#coupon-input").value = "";
+  document.querySelector("#coupon-message").textContent = "";
+  updateBookingSummary();
+  document.querySelector("#checkout-form").hidden = true;
+  document.querySelector("#checkout-success").hidden = false;
+  document.querySelector("#booking-success-message").textContent = `Booking ${booking.id} is confirmed for ${booking.dateLabel} between ${booking.slot}. We'll see you at ${booking.address}.`;
+  document.querySelector("#checkout-done").focus();
+});
+document.querySelector("#checkout-done").addEventListener("click", () => closeDialog(checkoutDialog));

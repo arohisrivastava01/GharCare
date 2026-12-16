@@ -241,6 +241,46 @@
         <div class="detail-footer"><strong id="detail-price"></strong><button class="button button-primary" id="detail-add" type="button">+ Add to booking</button></div>
       </section>
     </div>
+    <div class="modal-backdrop" id="checkout-dialog" hidden>
+      <section class="dialog checkout-dialog" role="dialog" aria-modal="true" aria-labelledby="checkout-title">
+        <button class="dialog-close" type="button" data-close-dialog aria-label="Close checkout">×</button>
+        <div id="checkout-form">
+          <p class="eyebrow">ONE LAST THING</p>
+          <h2 id="checkout-title">Make yourself at home.</h2>
+          <p class="dialog-intro">Pick a time that works for you and confirm where our specialist should arrive.</p>
+          <h3 class="checkout-label">Choose a day</h3>
+          <div class="date-options" id="date-options" role="group" aria-label="Available dates"></div>
+          <h3 class="checkout-label">Arrival window</h3>
+          <div class="slot-options" id="slot-options" role="group" aria-label="Available arrival windows">
+            <button type="button" class="slot-option is-selected" data-slot="8:00 AM – 10:00 AM">8–10 AM</button>
+            <button type="button" class="slot-option" data-slot="10:00 AM – 12:00 PM">10 AM–12 PM</button>
+            <button type="button" class="slot-option" data-slot="12:00 PM – 2:00 PM">12–2 PM</button>
+            <button type="button" class="slot-option" data-slot="2:00 PM – 4:00 PM">2–4 PM</button>
+            <button type="button" class="slot-option" data-slot="4:00 PM – 6:00 PM">4–6 PM</button>
+          </div>
+          <h3 class="checkout-label">Where should we arrive?</h3>
+          <label class="sr-only" for="booking-address">Service address</label>
+          <input id="booking-address" class="form-control" type="text" autocomplete="street-address" placeholder="Enter your full service address">
+          <label class="field-label" for="booking-landmark">Landmark or arrival notes <span class="optional-note">Optional</span></label>
+          <input id="booking-landmark" class="form-control" type="text" placeholder="e.g. Opposite the park, call on arrival">
+          <h3 class="checkout-label">How would you like to pay?</h3>
+          <div class="payment-options" role="group" aria-label="Choose a payment option">
+            <label class="payment-option"><input type="radio" name="payment-method" value="upi"><span><b>UPI</b><small>Pay securely with UPI</small></span></label>
+            <label class="payment-option"><input type="radio" name="payment-method" value="card"><span><b>Card</b><small>Credit or debit card</small></span></label>
+            <label class="payment-option"><input type="radio" name="payment-method" value="pay-after" checked><span><b>Pay after service</b><small>Pay your specialist once the job is done</small></span></label>
+          </div>
+          <p class="demo-note">Demo checkout only — payment is not collected or processed.</p>
+          <p class="inline-error" id="checkout-error" aria-live="polite"></p>
+          <button class="button button-primary full-button" id="confirm-booking" type="button">Confirm booking <span id="checkout-total"></span></button>
+        </div>
+        <div class="checkout-success" id="checkout-success" hidden>
+          <div class="success-mark">✓</div><p class="eyebrow">YOUR HOME IS IN GOOD HANDS</p>
+          <h2>You're all booked.</h2>
+          <p id="booking-success-message"></p>
+          <button class="button button-primary full-button" id="checkout-done" type="button">Lovely, thanks</button>
+        </div>
+      </section>
+    </div>
   </div>
 </body>
 </html>
