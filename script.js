@@ -276,6 +276,8 @@ let activeSearch = "";
 let selectedHomeSize = "1 BHK";
 const cart = new Map();
 let membershipEnabled = false;
+let serviceSort = "recommended";
+let expressOnly = false;
 
 function renderServiceCard(service, compact = false) {
   return `<article class="service-card${compact ? " trending-card" : ""}" data-service-id="${service.id}">
@@ -306,9 +308,14 @@ function renderFilteredServices() {
   const matching = services.filter((service) => {
     const categoryMatch = activeCategory === "all" || service.category === activeCategory;
     const searchText = `${service.title} ${categoryNames[service.category]} ${service.included.join(" ")}`.toLowerCase();
-    return categoryMatch && searchText.includes(activeSearch.toLowerCase()) && service.homeSizes.includes(selectedHomeSize);
+    return categoryMatch && searchText.includes(activeSearch.toLowerCase()) && service.homeSizes.includes(selectedHomeSize) && (!expressOnly || service.express);
   });
-  serviceGrid.innerHTML = matching.map((service) => renderServiceCard(service)).join("");
+  const sorted = [...matching];
+  if (serviceSort === "price-low") sorted.sort((a, b) => a.price - b.price);
+  if (serviceSort === "price-high") sorted.sort((a, b) => b.price - a.price);
+  if (serviceSort === "rating") sorted.sort((a, b) => b.rating - a.rating);
+  serviceGrid.innerHTML = sorted.map((service) => renderServiceCard(service)).join("");
+  document.querySelector("#results-count").textContent = `${matching.length} ${matching.length === 1 ? "service" : "services"}`;
   document.querySelector("#empty-state").hidden = matching.length > 0;
   serviceGrid.hidden = matching.length === 0;
 }
@@ -325,6 +332,31 @@ document.addEventListener("gharcare:search", ({ detail }) => {
 });
 document.addEventListener("gharcare:home-size", ({ detail }) => {
   selectedHomeSize = detail;
+  renderFilteredServices();
+});
+document.querySelector("#sort-services").addEventListener("change", (event) => {
+  serviceSort = event.target.value === "express" ? "recommended" : event.target.value;
+  expressOnly = event.target.value === "express" || document.querySelector("#express-filter").getAttribute("aria-pressed") === "true";
+  renderFilteredServices();
+});
+document.querySelector("#express-filter").addEventListener("click", (event) => {
+  const button = event.currentTarget;
+  const enabled = button.getAttribute("aria-pressed") !== "true";
+  button.setAttribute("aria-pressed", String(enabled));
+  if (!enabled && document.querySelector("#sort-services").value === "express") document.querySelector("#sort-services").value = "recommended";
+  expressOnly = enabled || document.querySelector("#sort-services").value === "express";
+  renderFilteredServices();
+});
+document.querySelector("#reset-filters").addEventListener("click", () => {
+  activeCategory = "all";
+  activeSearch = "";
+  serviceSort = "recommended";
+  expressOnly = false;
+  searchInput.value = "";
+  searchInput.dispatchEvent(new Event("input", { bubbles: true }));
+  document.querySelector("#sort-services").value = "recommended";
+  document.querySelector("#express-filter").setAttribute("aria-pressed", "false");
+  document.querySelectorAll(".category-link, .category-pill").forEach((item) => item.classList.toggle("is-active", item.dataset.category === "all"));
   renderFilteredServices();
 });
 function updateBookingSummary() {
