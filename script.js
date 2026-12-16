@@ -45,6 +45,7 @@ locationTrigger.addEventListener("click", () => {
   addressInput.value = "";
   openDialog(locationDialog);
 });
+document.querySelector("#membership-toggle").checked = membershipEnabled;
 document.querySelector("#account-trigger").addEventListener("click", () => {
   const user = JSON.parse(localStorage.getItem(userKey) || "null");
   if (user) {
@@ -274,11 +275,34 @@ const trendingTrack = document.querySelector("#trending-track");
 let activeCategory = "all";
 let activeSearch = "";
 let selectedHomeSize = "1 BHK";
-const cart = new Map();
-let membershipEnabled = false;
+const CART_KEY = "gharcare.cart";
+const MEMBERSHIP_KEY = "gharcare.membership";
+const COUPON_KEY = "gharcare.coupon";
+function loadCart() {
+  const saved = localStorage.getItem(CART_KEY);
+  if (!saved) return new Map();
+  try {
+    const records = JSON.parse(saved);
+    if (!Array.isArray(records)) throw new TypeError("Saved cart is not a list.");
+    const restored = new Map();
+    records.forEach(([id, line]) => {
+      const service = services.find((item) => item.id === id);
+      if (!service || !Number.isInteger(line?.quantity) || line.quantity < 1 || line.quantity > 99) return;
+      const allowedAddons = new Set((serviceAddons[service.category] || []).map((addon) => addon.id));
+      const addons = Object.fromEntries(Object.entries(line.addons || {}).filter(([addonId, enabled]) => allowedAddons.has(addonId) && enabled === true));
+      restored.set(id, { quantity: line.quantity, addons });
+    });
+    return restored;
+  } catch (error) {
+    console.warn("GharCare could not restore the saved cart; starting with an empty bag.", error);
+    return new Map();
+  }
+}
+const cart = loadCart();
+let membershipEnabled = localStorage.getItem(MEMBERSHIP_KEY) === "true";
+let couponCode = ["GHARCARE100", "WELCOME15"].includes(localStorage.getItem(COUPON_KEY)) ? localStorage.getItem(COUPON_KEY) : "";
 let serviceSort = "recommended";
 let expressOnly = false;
-let couponCode = "";
 
 function renderServiceCard(service, compact = false) {
   return `<article class="service-card${compact ? " trending-card" : ""}" data-service-id="${service.id}">
@@ -374,6 +398,16 @@ function updateBookingSummary() {
   document.querySelector("#summary-discounts").innerHTML = `${totals.memberSavings ? `<span><b>GharCare Plus savings</b><strong>−${rupees(totals.memberSavings)}</strong></span>` : ""}${totals.membershipFee ? `<span><b>Plus · 3 months</b><strong>${rupees(totals.membershipFee)}</strong></span>` : ""}`;
   document.querySelector("#mini-total").textContent = rupees(totals.grandTotal);
   document.querySelector("#summary-continue").disabled = count === 0;
+  document.querySelector("#summary-bill-rows").innerHTML = `
+    <div class="summary-bill-row"><span>Subtotal</span><strong>${rupees(totals.subtotal)}</strong></div>
+    ${totals.packageSavings ? `<div class="summary-bill-row discount"><span>You saved on packages</span><strong>−${rupees(totals.packageSavings)}</strong></div>` : ""}
+    ${totals.memberSavings ? `<div class="summary-bill-row discount"><span>GharCare Plus discount</span><strong>−${rupees(totals.memberSavings)}</strong></div>` : ""}
+    <div class="summary-bill-row"><span>Safety & hygiene kit</span><strong>${rupees(totals.safetyFee)}</strong></div>
+    <div class="summary-bill-row"><span>Visitation fee</span><strong>${totals.visitationFee ? rupees(totals.visitationFee) : "Free"}</strong></div>
+    ${totals.couponDiscount ? `<div class="summary-bill-row discount"><span>Coupon discount</span><strong>−${rupees(totals.couponDiscount)}</strong></div>` : ""}`;
+  localStorage.setItem(CART_KEY, JSON.stringify([...cart.entries()]));
+  localStorage.setItem(MEMBERSHIP_KEY, String(membershipEnabled));
+  localStorage.setItem(COUPON_KEY, couponCode);
   renderBagDrawer(entries, count, totals);
 }
 function calculateTotals() {
@@ -385,8 +419,12 @@ function calculateTotals() {
   const visitationFee = subtotal === 0 || subtotal >= 699 || membershipEnabled ? 0 : 49;
   const safetyFee = subtotal > 0 ? 49 : 0;
   const couponDiscount = couponCode === "GHARCARE100" && subtotal >= 799 ? 100 : couponCode === "WELCOME15" ? Math.round(subtotal * 0.15) : 0;
+  const packageSavings = entries.reduce((sum, [id, line]) => {
+    const service = services.find((item) => item.id === id);
+    return sum + (service.mrp - service.price) * line.quantity;
+  }, 0);
   const grandTotal = Math.max(0, subtotal - memberSavings - couponDiscount + membershipFee + visitationFee + safetyFee);
-  return { subtotal, memberSavings, membershipFee, visitationFee, safetyFee, couponDiscount, grandTotal };
+  return { subtotal, memberSavings, membershipFee, visitationFee, safetyFee, couponDiscount, packageSavings, grandTotal };
 }
 function renderBagDrawer(entries, count, totals) {
   document.querySelector("#drawer-count").textContent = count;
@@ -489,6 +527,11 @@ document.querySelector("#membership-toggle").addEventListener("change", (event) 
   membershipEnabled = event.target.checked;
   updateBookingSummary();
 });
+if (couponCode) {
+  document.querySelector("#coupon-input").value = couponCode;
+  document.querySelector("#coupon-message").textContent = `${couponCode} applied.`;
+  document.querySelector("#coupon-message").classList.add("success-message");
+}
 const bagDrawer = document.querySelector("#bag-drawer");
 function openBagDrawer() {
   bagDrawer.hidden = false;
@@ -531,6 +574,7 @@ document.querySelector("#apply-coupon").addEventListener("click", () => {
     return;
   }
   couponCode = entered;
+  document.querySelector("#coupon-input").value = entered;
   message.textContent = `${entered} applied — a little something off your total.`;
   message.classList.add("success-message");
   updateBookingSummary();

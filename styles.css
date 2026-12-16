@@ -149,6 +149,10 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .summary-discounts { display: grid; gap: 5px; padding: 8px 0; color: var(--teal); font-size: 9px; }
 .summary-discounts:empty { display: none; }
 .summary-discounts span { display: flex; justify-content: space-between; }
+.summary-bill-rows { padding: 8px 0; border-top: 1px solid var(--line); }
+.summary-bill-row { display: flex; justify-content: space-between; gap: 8px; padding: 5px 0; color: #64748B; font-size: 9px; }
+.summary-bill-row strong { color: var(--ink); font-weight: 600; white-space: nowrap; }
+.summary-bill-row.discount, .summary-bill-row.discount strong { color: var(--teal); }
 .service-section { width: min(1240px, calc(100% - 48px)); margin: 0 auto 80px; }
 .section-intro { margin-bottom: 25px; }
 .section-intro h2 { margin: 0; font: 800 36px/1.2 var(--font-display); letter-spacing: -1.6px; }
