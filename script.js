@@ -8,6 +8,10 @@ const locationError = document.querySelector("#location-error");
 const searchForm = document.querySelector("#service-search");
 const searchInput = document.querySelector("#service-query");
 const clearSearchButton = document.querySelector("#clear-search");
+const accountMenu = document.querySelector("#account-menu");
+const loginDialog = document.querySelector("#login-dialog");
+const userKey = "gharcare.user";
+let loginStep = "phone";
 
 function openDialog(dialog) {
   dialog.hidden = false;
@@ -40,6 +44,64 @@ locationTrigger.addEventListener("click", () => {
   locationError.textContent = "";
   addressInput.value = "";
   openDialog(locationDialog);
+});
+document.querySelector("#account-trigger").addEventListener("click", () => {
+  const user = JSON.parse(localStorage.getItem(userKey) || "null");
+  if (user) {
+    accountMenu.hidden = !accountMenu.hidden;
+    document.querySelector("#account-trigger").setAttribute("aria-expanded", String(!accountMenu.hidden));
+    return;
+  }
+  loginStep = "phone";
+  document.querySelector("#otp-field").hidden = true;
+  document.querySelector("#login-phone").disabled = false;
+  document.querySelector("#login-description").textContent = "Enter your mobile number to continue.";
+  document.querySelector("#login-continue").textContent = "Continue";
+  document.querySelector("#login-error").textContent = "";
+  openDialog(loginDialog);
+});
+document.querySelector("#login-continue").addEventListener("click", () => {
+  const phone = document.querySelector("#login-phone").value.trim();
+  const error = document.querySelector("#login-error");
+  if (loginStep === "phone") {
+    if (!/^[6-9]\d{9}$/.test(phone)) {
+      error.textContent = "Enter a valid 10-digit Indian mobile number.";
+      return;
+    }
+    loginStep = "otp";
+    document.querySelector("#otp-field").hidden = false;
+    document.querySelector("#login-phone").disabled = true;
+    document.querySelector("#login-description").textContent = `A demo verification code is ready for +91 ${phone}.`;
+    document.querySelector("#login-continue").textContent = "Verify & sign in";
+    document.querySelector("#login-otp").focus();
+    return;
+  }
+  const otp = document.querySelector("#login-otp").value.trim();
+  if (!/^\d{6}$/.test(otp)) {
+    error.textContent = "Enter six digits to finish demo sign-in.";
+    return;
+  }
+  const user = { phone, name: `Member ${phone.slice(-4)}` };
+  localStorage.setItem(userKey, JSON.stringify(user));
+  updateAccount(user);
+  closeDialog(loginDialog);
+});
+function updateAccount(user) {
+  document.querySelector("#account-label").textContent = user ? user.name : "Account";
+  document.querySelector("#account-welcome").textContent = user ? `Hello, ${user.name}` : "Welcome to GharCare";
+  document.querySelector("#account-signout").hidden = !user;
+}
+updateAccount(JSON.parse(localStorage.getItem(userKey) || "null"));
+document.querySelector("#account-signout").addEventListener("click", () => {
+  localStorage.removeItem(userKey);
+  accountMenu.hidden = true;
+  document.querySelector("#account-trigger").setAttribute("aria-expanded", "false");
+  updateAccount(null);
+});
+document.querySelector("#saved-addresses").addEventListener("click", () => {
+  document.querySelector("#saved-address-value").textContent = localStorage.getItem(LOCATION_KEY) || "Manipal, Karnataka";
+  accountMenu.hidden = true;
+  openDialog(document.querySelector("#addresses-dialog"));
 });
 document.querySelector("#save-location").addEventListener("click", () => {
   const area = addressInput.value.trim();

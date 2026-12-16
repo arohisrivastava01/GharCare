@@ -34,7 +34,16 @@
         <button id="clear-search" type="button" aria-label="Clear search" hidden>×</button>
       </form>
       <div class="header-actions">
-        <button class="header-action" id="account-trigger" type="button"><span aria-hidden="true">♙</span><span>Account</span></button>
+        <div class="account-wrap">
+          <button class="header-action" id="account-trigger" type="button" aria-expanded="false"><span aria-hidden="true">♙</span><span id="account-label">Account</span></button>
+          <div class="account-menu" id="account-menu" hidden>
+            <p class="account-welcome" id="account-welcome">Welcome to GharCare</p>
+            <a href="#my-bookings" class="account-link">My bookings <span>›</span></a>
+            <button type="button" class="account-link" id="saved-addresses">Saved addresses <span>›</span></button>
+            <div class="membership-chip">✦ GharCare Plus <small>Member benefits</small></div>
+            <button type="button" class="account-link" id="account-signout" hidden>Sign out <span>↗</span></button>
+          </div>
+        </div>
         <button class="bag-pill" id="bag-trigger" type="button"><span aria-hidden="true">▱</span><span>Bag</span><b id="bag-count">0</b></button>
       </div>
     </div>
@@ -65,6 +74,33 @@
           <button class="button button-outline" id="current-location" type="button">⌖ Use current location</button>
           <button class="button button-primary" id="save-location" type="button">Confirm location</button>
         </div>
+      </section>
+    </div>
+    <div class="modal-backdrop" id="login-dialog" hidden>
+      <section class="dialog login-dialog" role="dialog" aria-modal="true" aria-labelledby="login-title">
+        <button class="dialog-close" type="button" data-close-dialog aria-label="Close sign in">×</button>
+        <div class="login-symbol">✦</div>
+        <p class="eyebrow">YOUR HOME, IN GOOD HANDS</p>
+        <h2 id="login-title">Sign in to GharCare</h2>
+        <p class="dialog-intro" id="login-description">Enter your mobile number to continue.</p>
+        <label class="field-label" for="login-phone">Mobile number</label>
+        <div class="phone-field"><span>+91</span><input id="login-phone" class="form-control" type="tel" inputmode="numeric" maxlength="10" placeholder="10-digit mobile number" autocomplete="tel-national"></div>
+        <div id="otp-field" hidden>
+          <label class="field-label" for="login-otp">One-time password</label>
+          <input id="login-otp" class="form-control" type="text" inputmode="numeric" maxlength="6" placeholder="Enter any 6 digits for this demo" autocomplete="one-time-code">
+          <p class="demo-note">Demo mode: enter any six digits. No SMS will be sent.</p>
+        </div>
+        <p class="inline-error" id="login-error" aria-live="polite"></p>
+        <button class="button button-primary full-button" id="login-continue" type="button">Continue</button>
+      </section>
+    </div>
+    <div class="modal-backdrop" id="addresses-dialog" hidden>
+      <section class="dialog" role="dialog" aria-modal="true" aria-labelledby="addresses-title">
+        <button class="dialog-close" type="button" data-close-dialog aria-label="Close saved addresses">×</button>
+        <p class="eyebrow">YOUR PLACES</p>
+        <h2 id="addresses-title">Saved addresses</h2>
+        <p class="dialog-intro">Your current service location is saved for this demo.</p>
+        <div class="saved-address-card"><strong>⌂ Home</strong><span id="saved-address-value">Manipal, Karnataka</span></div>
       </section>
     </div>
   </div>
